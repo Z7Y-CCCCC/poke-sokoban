@@ -562,7 +562,7 @@ func _build_top_bar() -> PanelContainer:
 	_close_btn.text = "关闭 (Esc)"
 	_close_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_close_btn.add_theme_font_size_override("font_size", 13)
-	_style_button(_close_btn, COL_SURFACE_WHITE, COL_POKEDEX_RED_SOFT, Color(0.996, 0.792, 0.792, 1.0), COL_INK_PRIMARY, 1, 8, 12, 5, COL_POKEDEX_RED_DARK)
+	_style_button(_close_btn, Color(0.64, 0.10, 0.12, 1.0), Color(0.54, 0.08, 0.10, 1.0), Color(0.42, 0.06, 0.08, 1.0), COL_SURFACE_WHITE, 2, 8, 13, 5, COL_SURFACE_WHITE)
 	_close_btn.pressed.connect(_on_close_pressed)
 	hbox.add_child(_close_btn)
 

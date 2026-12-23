@@ -806,15 +806,28 @@ func _style_btn(btn: Button, bg: Color, hover_bg: Color, border: Color, font_col
 	btn.focus_mode = Control.FOCUS_NONE
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var is_dark_text: bool = font_col.get_luminance() < 0.5
+	var lip_col: Color = border.darkened(0.10)
+	var top_border: Color = bg.lightened(0.24) if not is_dark_text else border
 	var hover_border: Color = border.darkened(0.14) if is_dark_text else border.darkened(0.08)
 	var pressed_bg: Color = bg.darkened(0.08) if is_dark_text else bg.darkened(0.14)
-	var pressed_border: Color = UI_TRAINER_BLUE if is_dark_text else border.darkened(0.18)
-	var disabled_bg: Color = UI_SURFACE_PILL if is_dark_text else bg.lerp(UI_SURFACE_PILL, 0.55)
+	var disabled_bg: Color = UI_SURFACE_PILL if is_dark_text else bg.lerp(Color(0.55, 0.58, 0.64), 0.55)
 	var disabled_border: Color = UI_BORDER_CRISP
-	var normal_sb := _make_box(bg, border, bw, radius, pad_h, pad_v, not is_dark_text)
-	var hover_sb := _make_box(hover_bg, hover_border, bw, radius, pad_h, pad_v, not is_dark_text)
-	var pressed_sb := _make_box(pressed_bg, pressed_border, bw, radius, pad_h, pad_v, false)
-	var disabled_sb := _make_box(disabled_bg, disabled_border, bw, radius, pad_h, pad_v, false)
+
+	var normal_sb := _make_box(bg, border, bw, radius, pad_h, pad_v, true)
+	normal_sb.border_width_bottom = maxi(bw + 2, 4)
+	normal_sb.border_color = lip_col
+	normal_sb.border_width_top = 1 if bw <= 1 else bw
+
+	var hover_sb := _make_box(hover_bg, hover_border, bw, radius, pad_h, pad_v, true)
+	hover_sb.border_width_bottom = maxi(bw + 2, 4)
+	hover_sb.border_color = top_border if not is_dark_text else hover_border
+
+	var pressed_sb := _make_box(pressed_bg, lip_col, bw, radius, pad_h, pad_v, false)
+	pressed_sb.border_width_bottom = maxi(1, bw)
+	pressed_sb.content_margin_top = pad_v + 2
+	pressed_sb.content_margin_bottom = maxi(1, pad_v - 1)
+
+	var disabled_sb := _make_box(disabled_bg, disabled_border, 1, radius, pad_h, pad_v, false)
 	btn.add_theme_stylebox_override("normal", normal_sb)
 	btn.add_theme_stylebox_override("hover", hover_sb)
 	btn.add_theme_stylebox_override("pressed", pressed_sb)
@@ -1443,20 +1456,22 @@ func _build_stage_select_screen() -> void:
 	root_vbox.add_theme_constant_override("separation", 10)
 	margin.add_child(root_vbox)
 
-	# --- TOP POKE BALL RED POKEDEX HEADER BAR ---
+	# --- TOP POKE BALL RED POKEDEX HEADER BAR (Tactile Hardware Buttons, Zero Stark White Slabs) ---
 	var header_panel := PanelContainer.new()
-	header_panel.custom_minimum_size = Vector2(0, 56)
-	header_panel.add_theme_stylebox_override("panel", _make_box(UI_POKE_RED, UI_POKE_RED_BORDER, 2, 12, 12, 7, true))
+	header_panel.custom_minimum_size = Vector2(0, 58)
+	var hdr_sb := _make_box(UI_POKE_RED, UI_POKE_RED_BORDER, 2, 12, 12, 7, true)
+	hdr_sb.border_width_bottom = 4
+	header_panel.add_theme_stylebox_override("panel", hdr_sb)
 	root_vbox.add_child(header_panel)
 
 	var hdr_hbox := HBoxContainer.new()
-	hdr_hbox.add_theme_constant_override("separation", 9)
+	hdr_hbox.add_theme_constant_override("separation", 10)
 	header_panel.add_child(hdr_hbox)
 
 	var back_btn := Button.new()
 	back_btn.text = "返回标题"
 	back_btn.add_theme_font_size_override("font_size", 13)
-	_style_btn(back_btn, UI_SURFACE_WHITE, Color(0.96, 0.97, 0.99), Color(0.84, 0.87, 0.92), UI_INK_PRIMARY, 1, 9, 12, 5)
+	_style_btn(back_btn, Color(0.66, 0.11, 0.13), Color(0.56, 0.08, 0.10), Color(0.45, 0.06, 0.08), Color.WHITE, 2, 9, 13, 5)
 	back_btn.pressed.connect(func() -> void:
 		_audio_manager.play_sfx("ui_move", 0.0)
 		show_title()
@@ -1464,7 +1479,11 @@ func _build_stage_select_screen() -> void:
 	hdr_hbox.add_child(back_btn)
 
 	if _tex_pokeball != null:
-		hdr_hbox.add_child(_make_pixel_icon(_tex_pokeball, Vector2(24, 24)))
+		var ball_badge := PanelContainer.new()
+		ball_badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		ball_badge.add_theme_stylebox_override("panel", _make_box(Color(1.0, 0.98, 0.94), Color(0.60, 0.09, 0.11), 2, 14, 3, 3))
+		ball_badge.add_child(_make_pixel_icon(_tex_pokeball, Vector2(22, 22)))
+		hdr_hbox.add_child(ball_badge)
 
 	_stage_title_lbl = Label.new()
 	_stage_title_lbl.text = "区域地图 · %d关战术协战大冒险" % maxi(1, _levels_data.size())
@@ -1472,12 +1491,17 @@ func _build_stage_select_screen() -> void:
 	_stage_title_lbl.add_theme_color_override("font_color", Color.WHITE)
 	hdr_hbox.add_child(_stage_title_lbl)
 
-	# Progress bar block
+	# Progress bar block inside subtle recessed ruby capsule
+	var prog_wrap := PanelContainer.new()
+	prog_wrap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	prog_wrap.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	prog_wrap.add_theme_stylebox_override("panel", _make_box(Color(0.68, 0.11, 0.13, 0.72), Color(0.98, 0.78, 0.72, 0.35), 1, 9, 10, 4))
+	hdr_hbox.add_child(prog_wrap)
+
 	var prog_hbox := HBoxContainer.new()
-	prog_hbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	prog_hbox.alignment = BoxContainer.ALIGNMENT_CENTER
-	prog_hbox.add_theme_constant_override("separation", 7)
-	hdr_hbox.add_child(prog_hbox)
+	prog_hbox.add_theme_constant_override("separation", 8)
+	prog_wrap.add_child(prog_hbox)
 
 	if _tex_star != null:
 		prog_hbox.add_child(_make_pixel_icon(_tex_star, Vector2(20, 20)))
@@ -1489,25 +1513,25 @@ func _build_stage_select_screen() -> void:
 	prog_hbox.add_child(_stage_progress_lbl)
 
 	_stage_progress_bar = ProgressBar.new()
-	_stage_progress_bar.custom_minimum_size = Vector2(124, 14)
+	_stage_progress_bar.custom_minimum_size = Vector2(120, 14)
 	_stage_progress_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_stage_progress_bar.max_value = float(maxi(1, _levels_data.size() * 3))
 	_stage_progress_bar.show_percentage = false
-	_stage_progress_bar.add_theme_stylebox_override("background", _make_box(Color(0.60, 0.10, 0.10), Color(1.0, 0.90, 0.86, 0.72), 1, 7, 0, 0))
-	_stage_progress_bar.add_theme_stylebox_override("fill", _make_box(Color(1.0, 0.84, 0.18), Color(1.0, 0.96, 0.70), 1, 6, 0, 0))
+	_stage_progress_bar.add_theme_stylebox_override("background", _make_box(Color(0.46, 0.06, 0.08), Color(1.0, 0.88, 0.76, 0.55), 1, 7, 0, 0))
+	_stage_progress_bar.add_theme_stylebox_override("fill", _make_box(Color(0.98, 0.80, 0.14), Color(1.0, 0.95, 0.62), 1, 6, 0, 0))
 	prog_hbox.add_child(_stage_progress_bar)
 
 	_stage_master_btn = Button.new()
 	_stage_master_btn.text = "直达 V3 大师篇"
 	_stage_master_btn.add_theme_font_size_override("font_size", 12)
-	_style_btn(_stage_master_btn, UI_SURFACE_WHITE, UI_PIKA_GOLD_BG, UI_PIKA_GOLD_BORDER, UI_INK_PRIMARY, 1, 9, 11, 5)
+	_style_btn(_stage_master_btn, Color(0.98, 0.80, 0.16), Color(1.0, 0.86, 0.30), Color(0.74, 0.46, 0.04), Color(0.24, 0.13, 0.02), 2, 9, 12, 5)
 	_stage_master_btn.pressed.connect(_scroll_to_master_chapter)
 	hdr_hbox.add_child(_stage_master_btn)
 
 	_stage_codex_btn = Button.new()
 	_stage_codex_btn.text = "图鉴 (0/%d)" % _get_total_reaction_count()
 	_stage_codex_btn.add_theme_font_size_override("font_size", 12)
-	_style_btn(_stage_codex_btn, UI_SURFACE_WHITE, Color(0.94, 0.98, 0.99), Color(0.84, 0.89, 0.94), UI_INK_PRIMARY, 1, 9, 11, 5)
+	_style_btn(_stage_codex_btn, Color(0.06, 0.54, 0.56), Color(0.08, 0.62, 0.64), Color(0.03, 0.36, 0.38), Color.WHITE, 2, 9, 12, 5)
 	_stage_codex_btn.pressed.connect(func() -> void:
 		_audio_manager.play_sfx("ui_confirm", 0.03)
 		open_codex()
@@ -1517,7 +1541,7 @@ func _build_stage_select_screen() -> void:
 	var showcase_btn := Button.new()
 	showcase_btn.text = "动作表情台"
 	showcase_btn.add_theme_font_size_override("font_size", 12)
-	_style_btn(showcase_btn, UI_SURFACE_WHITE, Color(0.95, 0.96, 1.0), Color(0.84, 0.88, 0.95), UI_INK_PRIMARY, 1, 9, 11, 5)
+	_style_btn(showcase_btn, Color(0.16, 0.40, 0.84), Color(0.20, 0.48, 0.92), Color(0.10, 0.26, 0.60), Color.WHITE, 2, 9, 12, 5)
 	showcase_btn.pressed.connect(func() -> void:
 		_audio_manager.play_sfx("ui_confirm", 0.03)
 		open_showcase(_current_pokemon_id)
@@ -1964,39 +1988,41 @@ func _build_reaction_toast(parent_viewport: Control) -> void:
 
 
 func _build_gameplay_top_hud() -> PanelContainer:
+	# Authentic Pokemon Trainer Top Ribbon: warm Poké-Ivory plaque with Poké-Red top edge,
+	# 1 unified Scoreboard capsule, and tactile colored game buttons (ZERO white pill soup!)
 	var bar := PanelContainer.new()
-	bar.custom_minimum_size = Vector2(0, 54)
-	bar.add_theme_stylebox_override("panel", _make_box(UI_SURFACE_WHITE, UI_BORDER_CRISP, 1, 12, 8, 6, true))
+	bar.custom_minimum_size = Vector2(0, 56)
+	var bar_sb := _make_box(Color(0.995, 0.992, 0.976), Color(0.76, 0.82, 0.89), 1, 12, 10, 6, true)
+	bar_sb.border_width_top = 3
+	bar_sb.border_width_bottom = 3
+	bar_sb.border_color = UI_POKE_RED
+	bar.add_theme_stylebox_override("panel", bar_sb)
 
 	var hbox := HBoxContainer.new()
-	hbox.add_theme_constant_override("separation", 5)
+	hbox.add_theme_constant_override("separation", 8)
 	bar.add_child(hbox)
 
-	# Iconic Poke-Red vertical accent edge inside left of HUD bar
-	var red_edge := Panel.new()
-	red_edge.custom_minimum_size = Vector2(5, 34)
-	red_edge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	red_edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	red_edge.add_theme_stylebox_override("panel", _make_box(UI_POKE_RED, UI_POKE_RED, 0, 3, 0, 0))
-	hbox.add_child(red_edge)
-
+	# 1. Back button (tactile Trainer-Slate game button, NOT blank white)
 	var back_btn := Button.new()
 	back_btn.text = "选关"
 	back_btn.add_theme_font_size_override("font_size", 12)
-	_style_btn(back_btn, UI_SURFACE_IVORY, UI_SURFACE_PILL, UI_BORDER_CRISP, UI_INK_PRIMARY, 1, 8, 9, 4)
+	_style_btn(back_btn, Color(0.28, 0.36, 0.49), Color(0.22, 0.29, 0.41), Color(0.16, 0.22, 0.32), Color.WHITE, 2, 8, 11, 5)
 	back_btn.pressed.connect(func() -> void:
 		_audio_manager.play_sfx("ui_move", 0.0)
 		show_stage_select()
 	)
 	hbox.add_child(back_btn)
 
-	# Biome badge
+	# 2. Biome Location Sign + Level Title
 	_hud_biome_panel = PanelContainer.new()
-	_hud_biome_panel.add_theme_stylebox_override("panel", _make_box(UI_CENTER_GREEN, UI_CENTER_GREEN_BORDER, 1, 8, 7, 3))
+	_hud_biome_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var bio_sb := _make_box(UI_CENTER_GREEN, UI_CENTER_GREEN_BORDER, 2, 8, 8, 4)
+	bio_sb.border_width_bottom = 3
+	_hud_biome_panel.add_theme_stylebox_override("panel", bio_sb)
 	hbox.add_child(_hud_biome_panel)
 
 	var bio_hbox := HBoxContainer.new()
-	bio_hbox.add_theme_constant_override("separation", 4)
+	bio_hbox.add_theme_constant_override("separation", 5)
 	_hud_biome_panel.add_child(bio_hbox)
 
 	_hud_biome_icon = _make_pixel_icon(_tex_pokeball, Vector2(18, 18))
@@ -2008,93 +2034,98 @@ func _build_gameplay_top_hud() -> PanelContainer:
 	_hud_biome_lbl.add_theme_color_override("font_color", Color.WHITE)
 	bio_hbox.add_child(_hud_biome_lbl)
 
-	# Level title
 	_hud_level_title_lbl = Label.new()
 	_hud_level_title_lbl.text = "第1关 · 藤鞭破死角"
-	_hud_level_title_lbl.add_theme_font_size_override("font_size", 14)
+	_hud_level_title_lbl.add_theme_font_size_override("font_size", 15)
 	_hud_level_title_lbl.add_theme_color_override("font_color", UI_INK_PRIMARY)
 	_hud_level_title_lbl.clip_text = true
 	_hud_level_title_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_hud_level_title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hbox.add_child(_hud_level_title_lbl)
 
-	# Compact elevated light-gray stat pills
-	_hud_steps_lbl = _add_stat_pill(hbox, "步 0", UI_INK_PRIMARY)
-	_hud_pushes_lbl = _add_stat_pill(hbox, "推 0", Color(0.50, 0.32, 0.06))
-	_hud_skills_lbl = _add_stat_pill(hbox, "技 0", UI_TRAINER_BLUE)
-	_hud_par_lbl = _add_stat_pill(hbox, "三星 <=15", Color(0.66, 0.42, 0.03))
-	_hud_goals_lbl = _add_stat_pill(hbox, "目标 0/2", Color(0.08, 0.48, 0.24))
+	# 3. ONE Unified Recessed Pokemon Scoreboard Capsule (replaces 5 fragmented boxes!)
+	var score_capsule := PanelContainer.new()
+	score_capsule.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	score_capsule.add_theme_stylebox_override("panel", _make_box(Color(0.935, 0.955, 0.980), Color(0.75, 0.82, 0.90), 1, 9, 11, 5))
+	hbox.add_child(score_capsule)
 
-	# Dynamic contextual mechanism pill (coils / braziers / puddles)
+	var sc_hbox := HBoxContainer.new()
+	sc_hbox.add_theme_constant_override("separation", 9)
+	score_capsule.add_child(sc_hbox)
+
+	_hud_steps_lbl = _add_scoreboard_stat(sc_hbox, "步 0", UI_INK_PRIMARY)
+	_add_scoreboard_sep(sc_hbox)
+	_hud_pushes_lbl = _add_scoreboard_stat(sc_hbox, "推 0", Color(0.54, 0.33, 0.05))
+	_add_scoreboard_sep(sc_hbox)
+	_hud_skills_lbl = _add_scoreboard_stat(sc_hbox, "技 0", UI_TRAINER_BLUE)
+	_add_scoreboard_sep(sc_hbox)
+	_hud_goals_lbl = _add_scoreboard_stat(sc_hbox, "目标 0/2", Color(0.08, 0.50, 0.25))
+	_add_scoreboard_sep(sc_hbox)
+	_hud_par_lbl = _add_scoreboard_stat(sc_hbox, "三星 <=15", Color(0.68, 0.42, 0.02))
+
+	# 4. Compact Contextual Mechanism / Phase Gate / Squad Status Chips (solid vivid game chips)
 	_hud_mech_pill = PanelContainer.new()
 	_hud_mech_pill.visible = false
-	_hud_mech_pill.add_theme_stylebox_override("panel", _make_box(Color(0.92, 0.96, 1.0), Color(0.64, 0.78, 0.94), 1, 7, 7, 3))
+	_hud_mech_pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_hud_mech_pill.add_theme_stylebox_override("panel", _make_box(Color(0.14, 0.44, 0.78), Color(0.09, 0.30, 0.58), 1, 8, 8, 4))
 	hbox.add_child(_hud_mech_pill)
 
 	_hud_mech_lbl = Label.new()
 	_hud_mech_lbl.text = ""
 	_hud_mech_lbl.add_theme_font_size_override("font_size", 11)
-	_hud_mech_lbl.add_theme_color_override("font_color", Color(0.12, 0.30, 0.58))
+	_hud_mech_lbl.add_theme_color_override("font_color", Color.WHITE)
 	_hud_mech_pill.add_child(_hud_mech_lbl)
 
-	# V3 Live Phase Gate Parity Pill ("偶门开" cyan vs "奇门开" rose-magenta)
 	_hud_phase_pill = PanelContainer.new()
 	_hud_phase_pill.visible = false
-	_hud_phase_pill.add_theme_stylebox_override("panel", _make_box(Color(0.87, 0.97, 0.99), Color(0.12, 0.62, 0.78), 1, 7, 7, 3))
+	_hud_phase_pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_hud_phase_pill.add_theme_stylebox_override("panel", _make_box(Color(0.06, 0.56, 0.72), Color(0.04, 0.40, 0.54), 1, 8, 8, 4))
 	hbox.add_child(_hud_phase_pill)
 
 	_hud_phase_lbl = Label.new()
 	_hud_phase_lbl.text = "偶门开"
 	_hud_phase_lbl.add_theme_font_size_override("font_size", 11)
-	_hud_phase_lbl.add_theme_color_override("font_color", Color(0.06, 0.38, 0.52))
+	_hud_phase_lbl.add_theme_color_override("font_color", Color.WHITE)
 	_hud_phase_pill.add_child(_hud_phase_lbl)
 
-	# V3 Compact Squad Co-op Badge ("协战")
 	_hud_squad_pill = PanelContainer.new()
 	_hud_squad_pill.visible = false
-	_hud_squad_pill.add_theme_stylebox_override("panel", _make_box(UI_PIKA_GOLD_BG, UI_PIKA_GOLD_BORDER, 1, 7, 7, 3))
+	_hud_squad_pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_hud_squad_pill.add_theme_stylebox_override("panel", _make_box(Color(0.96, 0.76, 0.14), Color(0.74, 0.46, 0.04), 1, 8, 8, 4))
 	hbox.add_child(_hud_squad_pill)
 
 	_hud_squad_lbl = Label.new()
 	_hud_squad_lbl.text = "协战"
 	_hud_squad_lbl.add_theme_font_size_override("font_size", 11)
-	_hud_squad_lbl.add_theme_color_override("font_color", Color(0.58, 0.34, 0.02))
+	_hud_squad_lbl.add_theme_color_override("font_color", Color(0.24, 0.13, 0.02))
 	_hud_squad_pill.add_child(_hud_squad_lbl)
 
-	# Prominent Active Skill Button
-	_hud_skill_btn = Button.new()
-	_hud_skill_btn.text = "十万伏特 [Space]"
-	_hud_skill_btn.add_theme_font_size_override("font_size", 12)
-	_style_btn(_hud_skill_btn, UI_TRAINER_BLUE, UI_TRAINER_BLUE_HOVER, UI_TRAINER_BLUE_BORDER, Color.WHITE, 2, 8, 9, 4)
-	_hud_skill_btn.pressed.connect(_on_skill_button_pressed)
-	hbox.add_child(_hud_skill_btn)
-
-	# Crisp light utility buttons
+	# 5. Cohesive Tactile Nintendo/Pokemon Colored Utility Buttons (ZERO white boxes!)
 	var undo_btn := Button.new()
 	undo_btn.text = "撤回 Z"
-	undo_btn.add_theme_font_size_override("font_size", 11)
-	_style_btn(undo_btn, UI_SURFACE_IVORY, UI_SURFACE_PILL, UI_BORDER_CRISP, UI_INK_PRIMARY, 1, 7, 7, 4)
+	undo_btn.add_theme_font_size_override("font_size", 12)
+	_style_btn(undo_btn, Color(0.20, 0.50, 0.88), Color(0.16, 0.43, 0.78), Color(0.12, 0.34, 0.64), Color.WHITE, 2, 8, 9, 4)
 	undo_btn.pressed.connect(_do_undo)
 	hbox.add_child(undo_btn)
 
 	var restart_btn := Button.new()
 	restart_btn.text = "重开 R"
-	restart_btn.add_theme_font_size_override("font_size", 11)
-	_style_btn(restart_btn, Color(1.0, 0.96, 0.96), Color(0.99, 0.90, 0.90), Color(0.90, 0.68, 0.68), Color(0.68, 0.14, 0.14), 1, 7, 7, 4)
+	restart_btn.add_theme_font_size_override("font_size", 12)
+	_style_btn(restart_btn, Color(0.84, 0.24, 0.24), Color(0.75, 0.18, 0.18), Color(0.60, 0.12, 0.12), Color.WHITE, 2, 8, 9, 4)
 	restart_btn.pressed.connect(_do_restart)
 	hbox.add_child(restart_btn)
 
 	var hint_btn := Button.new()
 	hint_btn.text = "提示 H"
-	hint_btn.add_theme_font_size_override("font_size", 11)
-	_style_btn(hint_btn, UI_PIKA_GOLD_BG, Color(1.0, 0.94, 0.78), UI_PIKA_GOLD_BORDER, Color(0.58, 0.34, 0.02), 1, 7, 7, 4)
+	hint_btn.add_theme_font_size_override("font_size", 12)
+	_style_btn(hint_btn, Color(0.98, 0.80, 0.16), Color(1.0, 0.86, 0.30), Color(0.74, 0.46, 0.04), Color(0.24, 0.13, 0.02), 2, 8, 9, 4)
 	hint_btn.pressed.connect(_do_hint)
 	hbox.add_child(hint_btn)
 
 	var codex_btn := Button.new()
 	codex_btn.text = "图鉴 C"
-	codex_btn.add_theme_font_size_override("font_size", 11)
-	_style_btn(codex_btn, Color(0.93, 0.98, 0.98), Color(0.86, 0.95, 0.96), Color(0.56, 0.80, 0.82), Color(0.06, 0.42, 0.44), 1, 7, 7, 4)
+	codex_btn.add_theme_font_size_override("font_size", 12)
+	_style_btn(codex_btn, Color(0.06, 0.56, 0.58), Color(0.08, 0.64, 0.66), Color(0.04, 0.38, 0.40), Color.WHITE, 2, 8, 9, 4)
 	codex_btn.pressed.connect(func() -> void:
 		if not _victory_modal_open:
 			_audio_manager.play_sfx("ui_confirm", 0.03)
@@ -2104,8 +2135,8 @@ func _build_gameplay_top_hud() -> PanelContainer:
 
 	var view_btn := Button.new()
 	view_btn.text = "检视 V"
-	view_btn.add_theme_font_size_override("font_size", 11)
-	_style_btn(view_btn, Color(0.95, 0.96, 1.0), Color(0.89, 0.92, 0.99), Color(0.68, 0.76, 0.92), Color(0.20, 0.32, 0.68), 1, 7, 7, 4)
+	view_btn.add_theme_font_size_override("font_size", 12)
+	_style_btn(view_btn, Color(0.32, 0.38, 0.82), Color(0.26, 0.32, 0.72), Color(0.20, 0.24, 0.56), Color.WHITE, 2, 8, 9, 4)
 	view_btn.pressed.connect(func() -> void:
 		if not _victory_triggered and not _victory_modal_open:
 			_audio_manager.play_sfx("ui_confirm", 0.03)
@@ -2115,30 +2146,35 @@ func _build_gameplay_top_hud() -> PanelContainer:
 
 	_hud_mute_btn = Button.new()
 	_hud_mute_btn.text = "静音 M"
-	_hud_mute_btn.add_theme_font_size_override("font_size", 11)
-	_style_btn(_hud_mute_btn, UI_SURFACE_IVORY, UI_SURFACE_PILL, UI_BORDER_CRISP, UI_INK_PRIMARY, 1, 7, 7, 4)
+	_hud_mute_btn.add_theme_font_size_override("font_size", 12)
+	_style_btn(_hud_mute_btn, Color(0.36, 0.44, 0.55), Color(0.29, 0.36, 0.46), Color(0.21, 0.27, 0.36), Color.WHITE, 2, 8, 9, 4)
 	_hud_mute_btn.pressed.connect(_toggle_mute)
 	hbox.add_child(_hud_mute_btn)
 
 	return bar
 
 
-func _add_stat_pill(parent: HBoxContainer, initial_text: String, font_col: Color) -> Label:
-	var pill := PanelContainer.new()
-	pill.add_theme_stylebox_override("panel", _make_box(UI_SURFACE_PILL, UI_BORDER_CRISP, 1, 7, 7, 3))
-	parent.add_child(pill)
-
+func _add_scoreboard_stat(parent: HBoxContainer, initial_text: String, font_col: Color) -> Label:
 	var lbl := Label.new()
 	lbl.text = initial_text
-	lbl.add_theme_font_size_override("font_size", 11)
+	lbl.add_theme_font_size_override("font_size", 12)
 	lbl.add_theme_color_override("font_color", font_col)
-	pill.add_child(lbl)
+	parent.add_child(lbl)
 	return lbl
+
+
+func _add_scoreboard_sep(parent: HBoxContainer) -> void:
+	var sep := ColorRect.new()
+	sep.custom_minimum_size = Vector2(1, 14)
+	sep.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	sep.color = Color(0.76, 0.82, 0.90, 0.85)
+	sep.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(sep)
 
 
 func _build_partner_switcher_panel() -> PanelContainer:
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(178, 0)
+	panel.custom_minimum_size = Vector2(182, 0)
 	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	panel.add_theme_stylebox_override("panel", _make_box(UI_SURFACE_WHITE, UI_BORDER_CRISP, 1, 12, 8, 8, true))
 
@@ -2148,7 +2184,9 @@ func _build_partner_switcher_panel() -> PanelContainer:
 
 	# Authentic Poke-Red Party Header Pill
 	var hdr_pill := PanelContainer.new()
-	hdr_pill.add_theme_stylebox_override("panel", _make_box(UI_POKE_RED, UI_POKE_RED_BORDER, 1, 8, 8, 4))
+	var hp_sb := _make_box(UI_POKE_RED, UI_POKE_RED_BORDER, 1, 8, 8, 4)
+	hp_sb.border_width_bottom = 3
+	hdr_pill.add_theme_stylebox_override("panel", hp_sb)
 	vbox.add_child(hdr_pill)
 
 	_party_header_lbl = Label.new()
@@ -2168,6 +2206,15 @@ func _build_partner_switcher_panel() -> PanelContainer:
 	_party_list_vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_party_list_vbox.add_theme_constant_override("separation", 6)
 	scroll.add_child(_party_list_vbox)
+
+	# Authentic Pokemon Battle Move CTA Button pinned at bottom of Party Panel!
+	_hud_skill_btn = Button.new()
+	_hud_skill_btn.text = "十万伏特 [Space]"
+	_hud_skill_btn.custom_minimum_size = Vector2(0, 44)
+	_hud_skill_btn.add_theme_font_size_override("font_size", 13)
+	_style_btn(_hud_skill_btn, UI_TRAINER_BLUE, UI_TRAINER_BLUE_HOVER, UI_TRAINER_BLUE_BORDER, Color.WHITE, 2, 10, 8, 6)
+	_hud_skill_btn.pressed.connect(_on_skill_button_pressed)
+	vbox.add_child(_hud_skill_btn)
 
 	_party_buttons.clear()
 	return panel
@@ -2611,7 +2658,7 @@ func _build_victory_overlay() -> void:
 	select_btn.text = "返回选关"
 	select_btn.custom_minimum_size = Vector2(124, 42)
 	select_btn.add_theme_font_size_override("font_size", 14)
-	_style_btn(select_btn, UI_SURFACE_IVORY, UI_SURFACE_PILL, UI_BORDER_CRISP, UI_INK_PRIMARY, 1, 10, 12, 6)
+	_style_btn(select_btn, Color(0.24, 0.36, 0.56), Color(0.19, 0.29, 0.48), Color(0.14, 0.22, 0.38), Color.WHITE, 2, 10, 12, 6)
 	select_btn.pressed.connect(func() -> void:
 		_audio_manager.play_sfx("ui_move", 0.0)
 		show_stage_select()
@@ -2691,7 +2738,7 @@ func _build_codex_overlay() -> void:
 	var close_btn := Button.new()
 	close_btn.text = "关闭 (Esc/C)"
 	close_btn.add_theme_font_size_override("font_size", 13)
-	_style_btn(close_btn, UI_SURFACE_WHITE, Color(0.96, 0.97, 0.99), Color(0.84, 0.87, 0.92), UI_INK_PRIMARY, 1, 9, 14, 5)
+	_style_btn(close_btn, Color(0.64, 0.10, 0.12), Color(0.54, 0.08, 0.10), Color(0.42, 0.06, 0.08), Color.WHITE, 2, 9, 14, 5)
 	close_btn.pressed.connect(func() -> void:
 		_audio_manager.play_sfx("ui_move", 0.0)
 		close_codex()
@@ -4087,36 +4134,33 @@ func _refresh_gameplay_hud() -> void:
 		if _hud_phase_pill.visible:
 			if _rules.is_phase_even_open():
 				_hud_phase_lbl.text = "偶门开"
-				_hud_phase_lbl.add_theme_color_override("font_color", Color(0.06, 0.38, 0.52))
-				_hud_phase_pill.add_theme_stylebox_override("panel", _make_box(Color(0.87, 0.97, 0.99), Color(0.12, 0.62, 0.78), 1, 7, 7, 3))
+				_hud_phase_lbl.add_theme_color_override("font_color", Color.WHITE)
+				_hud_phase_pill.add_theme_stylebox_override("panel", _make_box(Color(0.06, 0.56, 0.74), Color(0.04, 0.40, 0.54), 1, 8, 8, 4))
 			else:
 				_hud_phase_lbl.text = "奇门开"
-				_hud_phase_lbl.add_theme_color_override("font_color", Color(0.54, 0.12, 0.46))
-				_hud_phase_pill.add_theme_stylebox_override("panel", _make_box(Color(0.99, 0.90, 0.97), Color(0.78, 0.24, 0.68), 1, 7, 7, 3))
+				_hud_phase_lbl.add_theme_color_override("font_color", Color.WHITE)
+				_hud_phase_pill.add_theme_stylebox_override("panel", _make_box(Color(0.76, 0.22, 0.64), Color(0.56, 0.14, 0.48), 1, 8, 8, 4))
 
 	if _hud_squad_pill != null:
 		_hud_squad_pill.visible = _rules.is_squad_mode
 
-	# Active Skill Button tinted with active Pokemon's type color + V3 PP indicator
+	# Active Skill Move Button in Party Panel tinted with active Pokemon's type color + V3 PP indicator
 	if _hud_skill_btn != null:
 		var pinfo := PokemonActor.get_pokemon_info(_current_pokemon_id)
 		var type_zh: String = str(pinfo.get("type", ""))
 		var type_col := _get_type_color(type_zh)
 		var sk_name: String = str(pinfo.get("skill_name_zh", "技能"))
-		var base_txt: String = "%s [Space]" % sk_name
 		if _rules.has_pp_limit:
 			var cur_pp: int = _rules.get_pokemon_pp(_current_pokemon_id)
-			_hud_skill_btn.text = "%s PP:%d" % [base_txt, cur_pp]
+			var init_pp: int = int(_rules.initial_skill_pp.get(_current_pokemon_id, cur_pp))
+			_hud_skill_btn.text = "%s [Space]\nPP %d / %d" % [sk_name, cur_pp, init_pp]
 			if cur_pp <= 0:
-				_style_btn(_hud_skill_btn, Color(0.99, 0.90, 0.90), Color(0.97, 0.85, 0.85), Color(0.86, 0.36, 0.36), Color(0.70, 0.14, 0.14), 2, 8, 9, 4)
-				_hud_skill_btn.modulate = Color(0.94, 0.92, 0.92, 0.95)
+				_style_btn(_hud_skill_btn, Color(0.58, 0.26, 0.28), Color(0.52, 0.22, 0.24), Color(0.42, 0.16, 0.18), Color(1.0, 0.90, 0.90), 2, 10, 8, 4)
 			else:
-				_style_btn(_hud_skill_btn, type_col, type_col.darkened(0.10), type_col.darkened(0.22), Color.WHITE, 2, 8, 9, 4)
-				_hud_skill_btn.modulate = Color.WHITE
+				_style_btn(_hud_skill_btn, type_col, type_col.darkened(0.10), type_col.darkened(0.24), Color.WHITE, 2, 10, 8, 4)
 		else:
-			_hud_skill_btn.text = base_txt
-			_style_btn(_hud_skill_btn, type_col, type_col.darkened(0.10), type_col.darkened(0.22), Color.WHITE, 2, 8, 9, 4)
-			_hud_skill_btn.modulate = Color.WHITE
+			_hud_skill_btn.text = "%s\n[Space] 释放技能" % sk_name
+			_style_btn(_hud_skill_btn, type_col, type_col.darkened(0.10), type_col.darkened(0.24), Color.WHITE, 2, 10, 8, 4)
 
 
 func _refresh_party_highlights() -> void:
@@ -4294,20 +4338,24 @@ func _refresh_audio_buttons() -> void:
 	if _title_bgm_btn != null:
 		if _audio_manager.bgm_enabled:
 			_title_bgm_btn.text = "音乐: 开"
-			_style_btn(_title_bgm_btn, UI_SURFACE_WHITE, Color(0.94, 0.97, 1.0), UI_TRAINER_BLUE, UI_INK_PRIMARY, 2, 11, 10, 6)
+			_style_btn(_title_bgm_btn, Color(0.96, 0.72, 0.12), Color(1.0, 0.79, 0.24), Color(0.74, 0.48, 0.04), Color(0.24, 0.13, 0.02), 2, 11, 10, 6)
 		else:
 			_title_bgm_btn.text = "音乐: 关"
-			_style_btn(_title_bgm_btn, UI_SURFACE_PILL, Color(0.89, 0.92, 0.96), UI_BORDER_CRISP, UI_INK_MUTED, 1, 11, 10, 6)
+			_style_btn(_title_bgm_btn, Color(0.42, 0.48, 0.56), Color(0.36, 0.42, 0.50), Color(0.28, 0.33, 0.40), Color.WHITE, 2, 11, 10, 6)
 	if _title_sfx_btn != null:
 		if _audio_manager.sfx_enabled:
 			_title_sfx_btn.text = "音效: 开"
-			_style_btn(_title_sfx_btn, UI_SURFACE_WHITE, Color(0.94, 0.97, 1.0), UI_TRAINER_BLUE, UI_INK_PRIMARY, 2, 11, 10, 6)
+			_style_btn(_title_sfx_btn, Color(0.94, 0.50, 0.14), Color(0.98, 0.58, 0.22), Color(0.72, 0.34, 0.06), Color.WHITE, 2, 11, 10, 6)
 		else:
 			_title_sfx_btn.text = "音效: 关"
-			_style_btn(_title_sfx_btn, UI_SURFACE_PILL, Color(0.89, 0.92, 0.96), UI_BORDER_CRISP, UI_INK_MUTED, 1, 11, 10, 6)
+			_style_btn(_title_sfx_btn, Color(0.42, 0.48, 0.56), Color(0.36, 0.42, 0.50), Color(0.28, 0.33, 0.40), Color.WHITE, 2, 11, 10, 6)
 	if _hud_mute_btn != null:
 		var muted := (not _audio_manager.bgm_enabled) and (not _audio_manager.sfx_enabled)
 		_hud_mute_btn.text = "已静 M" if muted else "静音 M"
+		if muted:
+			_style_btn(_hud_mute_btn, Color(0.56, 0.22, 0.24), Color(0.48, 0.18, 0.20), Color(0.38, 0.12, 0.14), Color.WHITE, 2, 8, 9, 4)
+		else:
+			_style_btn(_hud_mute_btn, Color(0.36, 0.44, 0.55), Color(0.29, 0.36, 0.46), Color(0.21, 0.27, 0.36), Color.WHITE, 2, 8, 9, 4)
 
 
 func _on_showcase_closed() -> void:
