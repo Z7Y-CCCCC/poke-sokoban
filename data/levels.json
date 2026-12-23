@@ -1,0 +1,5198 @@
+{
+  "version": 3,
+  "engine": "pokemon_tactical_chemistry_v3",
+  "total_levels": 40,
+  "total_chapters": 12,
+  "multi_solution_count": 21,
+  "all_reactions_covered": [
+    "berry_pp_refill",
+    "brazier_lit",
+    "eevee_vault",
+    "eevee_vault_teammate",
+    "electric_direct",
+    "electric_metal_circuit",
+    "electric_water_circuit",
+    "fire_brake_ice",
+    "gengar_shadow_phase",
+    "glaceon_ice_beam",
+    "ice_bridge",
+    "ice_cools_lava",
+    "ice_melts_to_water",
+    "ignited_torch",
+    "ledge_hop",
+    "lucario_aura_push",
+    "machop_double_shove",
+    "machop_heavy_push",
+    "machop_power_launch",
+    "mew_telekinetic_swap",
+    "phase_gate_sync",
+    "prism_refraction",
+    "squirtle_cool_lava",
+    "squirtle_extinguish",
+    "squirtle_puddle",
+    "squirtle_surf",
+    "teammate_bumper",
+    "teammate_plate",
+    "thin_ice_crack",
+    "thorn_chain_burn",
+    "vine_pull",
+    "vine_pull_teammate",
+    "wind_metal_shield",
+    "wood_bridge"
+  ],
+  "reaction_meta": {
+    "electric_water_circuit": {
+      "name_zh": "水路导电",
+      "category": "电×水",
+      "desc_zh": "十万伏特沿连通水面链式传导激活线圈"
+    },
+    "electric_metal_circuit": {
+      "name_zh": "金属导电",
+      "category": "电×钢",
+      "desc_zh": "十万伏特借重铁箱传导激活远处线圈"
+    },
+    "electric_direct": {
+      "name_zh": "直击雷柱",
+      "category": "电",
+      "desc_zh": "十万伏特直线命中雷电线圈开启电磁门"
+    },
+    "prism_refraction": {
+      "name_zh": "棱镜分光",
+      "category": "元素×棱镜",
+      "desc_zh": "雷/火/水/冰命中元素棱镜向四向折射"
+    },
+    "wood_bridge": {
+      "name_zh": "浮木造桥",
+      "category": "木×水",
+      "desc_zh": "木箱推入水面铺成稳固浮木桥"
+    },
+    "ice_bridge": {
+      "name_zh": "寒冰冻水",
+      "category": "冰×水",
+      "desc_zh": "冰块推入水面冻结成滑冰桥面"
+    },
+    "ice_melts_to_water": {
+      "name_zh": "融冰生水",
+      "category": "火×冰",
+      "desc_zh": "火焰融化冰块生成可导电水洼"
+    },
+    "ice_cools_lava": {
+      "name_zh": "冰镇熔岩",
+      "category": "冰×火",
+      "desc_zh": "冰块推入熔岩瞬间凝固为平地"
+    },
+    "fire_brake_ice": {
+      "name_zh": "熔冰制动",
+      "category": "火×冰面",
+      "desc_zh": "火焰融化1格冰面形成防滑刹车点"
+    },
+    "ignited_torch": {
+      "name_zh": "移动火炬",
+      "category": "火×木",
+      "desc_zh": "点燃木箱成为可推动的移动火源"
+    },
+    "thorn_chain_burn": {
+      "name_zh": "荆棘链燃",
+      "category": "火×草",
+      "desc_zh": "火焰沿相连干枯荆棘瞬间连锁燃尽"
+    },
+    "brazier_lit": {
+      "name_zh": "圣火点亮",
+      "category": "火×机关",
+      "desc_zh": "点亮圣火台永久开启烈焰闸门"
+    },
+    "wind_metal_shield": {
+      "name_zh": "铁盾挡风",
+      "category": "钢×风",
+      "desc_zh": "抗风金属重箱截停强风中的箱子"
+    },
+    "vine_pull": {
+      "name_zh": "藤鞭牵引",
+      "category": "草",
+      "desc_zh": "妙蛙种子隔空拉回死角或水岸箱子"
+    },
+    "eevee_vault": {
+      "name_zh": "电光闪跃",
+      "category": "一般",
+      "desc_zh": "伊布高速翻越1格箱子、水面或熔岩"
+    },
+    "machop_double_shove": {
+      "name_zh": "怪力双推",
+      "category": "格斗",
+      "desc_zh": "腕力发力同时推动相邻两只箱子"
+    },
+    "machop_power_launch": {
+      "name_zh": "劲力击飞",
+      "category": "格斗",
+      "desc_zh": "腕力蓄力将单只箱子凌空推飞2格"
+    },
+    "machop_heavy_push": {
+      "name_zh": "重铁推力",
+      "category": "格斗×钢",
+      "desc_zh": "腕力凭借怪力推动沉重金属箱"
+    },
+    "squirtle_puddle": {
+      "name_zh": "水枪造洼",
+      "category": "水",
+      "desc_zh": "杰尼龟喷水制造可导电临时水洼"
+    },
+    "squirtle_cool_lava": {
+      "name_zh": "水枪熄岩",
+      "category": "水×火",
+      "desc_zh": "杰尼龟水枪直接冷却熔岩化为平地"
+    },
+    "squirtle_surf": {
+      "name_zh": "冲浪涉水",
+      "category": "水",
+      "desc_zh": "杰尼龟在深水区自由冲浪穿行"
+    },
+    "squirtle_extinguish": {
+      "name_zh": "水枪灭火",
+      "category": "水×火",
+      "desc_zh": "杰尼龟水枪扑灭燃烧中的移动火炬"
+    },
+    "teammate_plate": {
+      "name_zh": "协战踩板",
+      "category": "协战",
+      "desc_zh": "留守队友踩住压感踏板，掩护另一位队友穿过闸门"
+    },
+    "teammate_bumper": {
+      "name_zh": "肉身挡箱",
+      "category": "协战",
+      "desc_zh": "留守队友站位拦截冰面或风道中滑行的箱子"
+    },
+    "vine_pull_teammate": {
+      "name_zh": "藤鞭拉队友",
+      "category": "草×协战",
+      "desc_zh": "妙蛙种子隔空用藤鞭将小队队友拉到身前"
+    },
+    "eevee_vault_teammate": {
+      "name_zh": "闪跃跨队友",
+      "category": "一般×协战",
+      "desc_zh": "伊布踩着默契节奏直接飞跃留守队友头顶"
+    },
+    "thin_ice_crack": {
+      "name_zh": "薄冰坍塌",
+      "category": "地形×水",
+      "desc_zh": "离开脆裂薄冰或用火融化，使其塌陷成导电水面"
+    },
+    "berry_pp_refill": {
+      "name_zh": "橙橙果充能",
+      "category": "道具×PP",
+      "desc_zh": "拾取地图上的橙橙果，立即回复 +1 点技能 PP"
+    },
+    "ledge_hop": {
+      "name_zh": "单向跳坎",
+      "category": "地形",
+      "desc_zh": "沿单向草坡一跃而下，落崖后无法原路返回"
+    },
+    "phase_gate_sync": {
+      "name_zh": "奇偶相位",
+      "category": "步数博弈",
+      "desc_zh": "借每步翻转与零步切人精准穿过交替开关的相位门"
+    },
+    "gengar_shadow_phase": {
+      "name_zh": "暗影穿行",
+      "category": "幽灵",
+      "desc_zh": "耿鬼潜入影子直接穿透墙壁、闸门或箱子绕后"
+    },
+    "lucario_aura_push": {
+      "name_zh": "波导隔推",
+      "category": "钢×格斗",
+      "desc_zh": "路卡利欧发波导弹隔空跨水推动远处任意箱子"
+    },
+    "mew_telekinetic_swap": {
+      "name_zh": "念力互换",
+      "category": "超能",
+      "desc_zh": "梦幻用超能力与2~4格外的箱子或队友瞬间换位"
+    },
+    "glaceon_ice_beam": {
+      "name_zh": "急冻光线",
+      "category": "冰",
+      "desc_zh": "冰伊布冻水成滑冰、加固薄冰、冷却熔岩并支持棱镜分光"
+    }
+  },
+  "biomes": [
+    {
+      "id": "viridian_forest",
+      "chapter": 1,
+      "name_zh": "常磐森林",
+      "subtitle_zh": "藤鞭牵引 · 浮木渡溪 · 初识电闸",
+      "mechanic_zh": "妙蛙种子藤鞭可隔空拉回死角箱子；木箱推入水面化作浮木桥；杰尼龟可冲浪涉水。",
+      "levels": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "mt_moon",
+      "chapter": 2,
+      "name_zh": "华蓝水洞",
+      "subtitle_zh": "水路导电 · 水枪造洼 · 多解初探",
+      "mechanic_zh": "皮卡丘十万伏特沿连通水面链式导电激活雷电线圈；杰尼龟水枪可在空地造出最多3格导电水洼。",
+      "levels": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "vermilion_ember",
+      "chapter": 3,
+      "name_zh": "枯叶火窟",
+      "subtitle_zh": "荆棘链燃 · 移动火炬 · 熔岩熄火",
+      "mechanic_zh": "小火龙火焰可连锁焚烧荆棘、点亮圣火台开火焰门、点燃木箱成移动火炬；杰尼龟水枪可冷却熔岩或扑火。",
+      "levels": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "seafoam_ice",
+      "chapter": 4,
+      "name_zh": "双子冰窟",
+      "subtitle_zh": "熔冰刹车 · 冰桥冷岩 · 融冰通电",
+      "mechanic_zh": "滑冰地板令行进持续滑行，火焰可融化1格冰面作刹车点；冰块入水成冰桥、入熔岩化平地、被火融化成导电水洼。",
+      "levels": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "violet_wind",
+      "chapter": 5,
+      "name_zh": "桔梗风塔",
+      "subtitle_zh": "四向风场 · 重铁挡风 · 逆风牵引",
+      "mechanic_zh": "四向风场会吹走普通箱子与角色；腕力专属金属重箱100%抗风，可作挡风盾亦可传导电流。",
+      "levels": [
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "goldenrod_prism",
+      "chapter": 6,
+      "name_zh": "满金棱镜馆",
+      "subtitle_zh": "元素棱镜 · 四向分光 · 隔墙联动",
+      "mechanic_zh": "雷电、火焰与水枪命中元素棱镜后将向四面折射分光，远程穿透障碍同时触发多处机关！",
+      "levels": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "saffron_psychic",
+      "chapter": 7,
+      "name_zh": "金黄格斗馆",
+      "subtitle_zh": "怪力双推 · 劲力击飞 · 双传送阵",
+      "mechanic_zh": "腕力可一举双箱齐推或蓄力单箱击飞2格；双组超能传送阵（1↔2、3↔4）支持角色与箱子瞬移。",
+      "levels": [
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "id": "fuchsia_fortress",
+      "chapter": 8,
+      "name_zh": "浅红机关城",
+      "subtitle_zh": "三色闸门 · 忍火潜行 · 五道多解",
+      "mechanic_zh": "压感门、电磁门、火焰门三重交织，善用全队化学连携即可走出截然不同的创意破局路线。",
+      "levels": [
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "id": "blackthorn_dragon",
+      "chapter": 9,
+      "name_zh": "烟墨龙穴",
+      "subtitle_zh": "冰火炼金 · 御风棱镜 · 龙潭百渡",
+      "mechanic_zh": "冰火电风棱镜全面交汇，将融冰导电、铁盾挡风、棱镜分光与多材质搭桥融会贯通。",
+      "levels": [
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "id": "victory_road",
+      "chapter": 10,
+      "name_zh": "冠军之路",
+      "subtitle_zh": "全员集结 · 终极炼金 · 冠军殿堂",
+      "mechanic_zh": "6位宝可梦搭档全员出战！自由切换技能与化学反应，用属于你的思路征服冠军殿堂。",
+      "levels": [
+        28,
+        29,
+        30
+      ]
+    },
+    {
+      "id": "twinleaf_coop",
+      "chapter": 11,
+      "name_zh": "双子协战塔",
+      "subtitle_zh": "实景协战 · 耿鬼/路卡利欧/梦幻/冰伊布",
+      "mechanic_zh": "多只宝可梦同场实体留守！可分身踩压板、站冰面当活体挡板、藤鞭拉队友、闪跃跨队友，并解锁4位全新战术搭档！",
+      "levels": [
+        31,
+        32,
+        33,
+        34,
+        35
+      ]
+    },
+    {
+      "id": "mt_silver_master",
+      "chapter": 12,
+      "name_zh": "白银大师秘境",
+      "subtitle_zh": "PP精算 · 脆冰跳坎 · 奇偶相位门",
+      "mechanic_zh": "有限技能PP需吃橙橙果补给！薄冰离开即塌成导电水、单向跳坎不可回头、每步翻转奇偶相位门，迎接终极大师烧脑考验！",
+      "levels": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "biome": "viridian_forest",
+      "biome_name_zh": "常磐森林",
+      "title_zh": "藤鞭破死角",
+      "subtitle_zh": "妙蛙种子的牵引初试",
+      "hint_text_zh": "被墙角卡死的木箱推不动？退开两格按空格用妙蛙种子的藤鞭把它拉出来！",
+      "party": [
+        "0001"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "vine_pull"
+      ],
+      "width": 9,
+      "height": 6,
+      "boulders": 2,
+      "crates_count": 2,
+      "goals_count": 2,
+      "grid": [
+        "#########",
+        "#B....G.#",
+        "#..##...#",
+        "#@.B..G.#",
+        "#..##...#",
+        "#########"
+      ],
+      "optimal_steps": 13,
+      "optimal_pushes": 3,
+      "optimal_skills": 3,
+      "par_steps": 15,
+      "solution": [
+        "R",
+        "R",
+        "R",
+        "R",
+        "U",
+        "U",
+        "L",
+        "SL",
+        "R",
+        "R",
+        "SL",
+        "R",
+        "SL"
+      ],
+      "reactions_triggered": [
+        "vine_pull"
+      ],
+      "pokemon_used": [
+        "0001"
+      ],
+      "approach_count": 1,
+      "multi_solution": false,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 13,
+          "pushes": 3,
+          "skill_casts": 3,
+          "pokemon_used": [
+            "0001"
+          ],
+          "reactions_triggered": [
+            "vine_pull"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "chapter": 1,
+      "biome": "viridian_forest",
+      "biome_name_zh": "常磐森林",
+      "title_zh": "浮木渡林溪",
+      "subtitle_zh": "推箱搭桥与藤鞭联动",
+      "hint_text_zh": "将一只木箱推入溪水即可架起浮木桥，再用藤鞭把墙角木箱拉上岸！",
+      "party": [
+        "0001",
+        "0025"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "wood_bridge",
+        "vine_pull"
+      ],
+      "width": 10,
+      "height": 6,
+      "boulders": 2,
+      "crates_count": 2,
+      "goals_count": 1,
+      "grid": [
+        "##########",
+        "#B...W...#",
+        "#..#.W.#.#",
+        "#@.B.W.G.#",
+        "#....W.#.#",
+        "##########"
+      ],
+      "optimal_steps": 13,
+      "optimal_pushes": 2,
+      "optimal_skills": 4,
+      "par_steps": 15,
+      "solution": [
+        "D",
+        "SU",
+        "R",
+        "U",
+        "R",
+        "R",
+        "SL",
+        "R",
+        "R",
+        "SL",
+        "R",
+        "R",
+        "SL"
+      ],
+      "reactions_triggered": [
+        "vine_pull",
+        "wood_bridge"
+      ],
+      "pokemon_used": [
+        "0001"
+      ],
+      "approach_count": 1,
+      "multi_solution": false,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 13,
+          "pushes": 2,
+          "skill_casts": 4,
+          "pokemon_used": [
+            "0001"
+          ],
+          "reactions_triggered": [
+            "vine_pull",
+            "wood_bridge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "chapter": 1,
+      "biome": "viridian_forest",
+      "biome_name_zh": "常磐森林",
+      "title_zh": "踏浪点雷柱",
+      "subtitle_zh": "杰尼龟冲浪与十万伏特",
+      "hint_text_zh": "先派杰尼龟冲浪渡过林间水塘登上高台，再切皮卡丘直射电柱开启电闸！",
+      "party": [
+        "0025",
+        "0007"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "squirtle_surf",
+        "electric_direct"
+      ],
+      "width": 9,
+      "height": 6,
+      "boulders": 1,
+      "crates_count": 1,
+      "goals_count": 1,
+      "grid": [
+        "#########",
+        "#@W##E###",
+        "#WW##=###",
+        "##W...###",
+        "##.B.C.G#",
+        "#########"
+      ],
+      "optimal_steps": 15,
+      "optimal_pushes": 4,
+      "optimal_skills": 1,
+      "par_steps": 17,
+      "solution": [
+        "P:0007",
+        "D",
+        "R",
+        "D",
+        "D",
+        "P:0025",
+        "R",
+        "U",
+        "R",
+        "R",
+        "SU",
+        "L",
+        "L",
+        "D",
+        "R",
+        "R",
+        "R"
+      ],
+      "reactions_triggered": [
+        "electric_direct",
+        "squirtle_surf"
+      ],
+      "pokemon_used": [
+        "0025",
+        "0007"
+      ],
+      "approach_count": 1,
+      "multi_solution": false,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 15,
+          "pushes": 4,
+          "skill_casts": 1,
+          "pokemon_used": [
+            "0025",
+            "0007"
+          ],
+          "reactions_triggered": [
+            "electric_direct",
+            "squirtle_surf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "chapter": 2,
+      "biome": "mt_moon",
+      "biome_name_zh": "华蓝水洞",
+      "title_zh": "暗河导雷路",
+      "subtitle_zh": "水路导电绕墙启闸",
+      "hint_text_zh": "皮卡丘的十万伏特能顺着暗河水流绕过石壁接通电柱，随后派杰尼龟冲浪入洞推箱。",
+      "party": [
+        "0025",
+        "0007"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "electric_water_circuit",
+        "squirtle_surf"
+      ],
+      "width": 10,
+      "height": 7,
+      "boulders": 1,
+      "crates_count": 1,
+      "goals_count": 1,
+      "grid": [
+        "##########",
+        "#@.WWWW#E#",
+        "##.W##WWW#",
+        "##.W.#..##",
+        "##.W.BC..#",
+        "######.G.#",
+        "##########"
+      ],
+      "optimal_steps": 12,
+      "optimal_pushes": 3,
+      "optimal_skills": 1,
+      "par_steps": 14,
+      "solution": [
+        "SR",
+        "P:0007",
+        "R",
+        "D",
+        "D",
+        "D",
+        "R",
+        "R",
+        "R",
+        "R",
+        "U",
+        "R",
+        "D"
+      ],
+      "reactions_triggered": [
+        "electric_water_circuit",
+        "squirtle_surf"
+      ],
+      "pokemon_used": [
+        "0025",
+        "0007"
+      ],
+      "approach_count": 1,
+      "multi_solution": false,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 12,
+          "pushes": 3,
+          "skill_casts": 1,
+          "pokemon_used": [
+            "0025",
+            "0007"
+          ],
+          "reactions_triggered": [
+            "electric_water_circuit",
+            "squirtle_surf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "chapter": 2,
+      "biome": "mt_moon",
+      "biome_name_zh": "华蓝水洞",
+      "title_zh": "水枪连双雷",
+      "subtitle_zh": "造水洼接通断路电网",
+      "hint_text_zh": "用杰尼龟水枪向干地喷出水洼，把上下两段水路连成一体，一发电击即可同时点亮双电柱！",
+      "party": [
+        "0007",
+        "0025"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "squirtle_puddle",
+        "electric_water_circuit"
+      ],
+      "width": 10,
+      "height": 7,
+      "boulders": 1,
+      "crates_count": 1,
+      "goals_count": 1,
+      "grid": [
+        "##########",
+        "###WWWW#E#",
+        "#@W.##WWW#",
+        "#.#WWE####",
+        "#.########",
+        "#.B..C..G#",
+        "##########"
+      ],
+      "optimal_steps": 13,
+      "optimal_pushes": 6,
+      "optimal_skills": 2,
+      "par_steps": 15,
+      "solution": [
+        "R",
+        "SR",
+        "L",
+        "P:0025",
+        "SR",
+        "D",
+        "D",
+        "D",
+        "R",
+        "R",
+        "R",
+        "R",
+        "R",
+        "R"
+      ],
+      "reactions_triggered": [
+        "electric_water_circuit",
+        "squirtle_puddle",
+        "squirtle_surf"
+      ],
+      "pokemon_used": [
+        "0007",
+        "0025"
+      ],
+      "approach_count": 2,
+      "multi_solution": true,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 13,
+          "pushes": 6,
+          "skill_casts": 2,
+          "pokemon_used": [
+            "0007",
+            "0025"
+          ],
+          "reactions_triggered": [
+            "electric_water_circuit",
+            "squirtle_puddle",
+            "squirtle_surf"
+          ]
+        },
+        {
+          "label": "without_reaction:squirtle_puddle",
+          "steps": 15,
+          "pushes": 6,
+          "skill_casts": 2,
+          "pokemon_used": [
+            "0007",
+            "0025"
+          ],
+          "reactions_triggered": [
+            "electric_water_circuit",
+            "squirtle_surf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "chapter": 2,
+      "biome": "mt_moon",
+      "biome_name_zh": "华蓝水洞",
+      "title_zh": "华蓝水洞总控",
+      "subtitle_zh": "水电藤桥多解试炼",
+      "hint_text_zh": "通往终点不止一条路：既可水路通电开闸、冲浪隔水拉箱，也能推木箱入水搭桥强渡！",
+      "party": [
+        "0007",
+        "0025",
+        "0001"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "electric_water_circuit",
+        "squirtle_surf",
+        "vine_pull",
+        "wood_bridge"
+      ],
+      "width": 10,
+      "height": 7,
+      "boulders": 2,
+      "crates_count": 2,
+      "goals_count": 1,
+      "grid": [
+        "##########",
+        "##==WWW#E#",
+        "#=B=W#WWW#",
+        "#=#=C=G###",
+        "#@B=W==###",
+        "##WWW==###",
+        "##########"
+      ],
+      "optimal_steps": 15,
+      "optimal_pushes": 3,
+      "optimal_skills": 2,
+      "par_steps": 17,
+      "solution": [
+        "R",
+        "D",
+        "R",
+        "U",
+        "R",
+        "R",
+        "P:0025",
+        "R",
+        "SU",
+        "P:0001",
+        "U",
+        "SL",
+        "P:0007",
+        "D",
+        "L",
+        "L",
+        "U",
+        "R"
+      ],
+      "reactions_triggered": [
+        "electric_water_circuit",
+        "squirtle_surf",
+        "vine_pull"
+      ],
+      "pokemon_used": [
+        "0007",
+        "0025",
+        "0001"
+      ],
+      "approach_count": 5,
+      "multi_solution": true,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 15,
+          "pushes": 3,
+          "skill_casts": 2,
+          "pokemon_used": [
+            "0007",
+            "0025",
+            "0001"
+          ],
+          "reactions_triggered": [
+            "electric_water_circuit",
+            "squirtle_surf",
+            "vine_pull"
+          ]
+        },
+        {
+          "label": "without_reaction:electric_water_circuit",
+          "steps": 16,
+          "pushes": 3,
+          "skill_casts": 1,
+          "pokemon_used": [
+            "0007",
+            "0001"
+          ],
+          "reactions_triggered": [
+            "squirtle_surf",
+            "vine_pull"
+          ]
+        },
+        {
+          "label": "without_reaction:squirtle_surf",
+          "steps": 20,
+          "pushes": 4,
+          "skill_casts": 3,
+          "pokemon_used": [
+            "0025",
+            "0001"
+          ],
+          "reactions_triggered": [
+            "electric_water_circuit",
+            "vine_pull",
+            "wood_bridge"
+          ]
+        },
+        {
+          "label": "without_reaction:vine_pull",
+          "steps": 24,
+          "pushes": 9,
+          "skill_casts": 1,
+          "pokemon_used": [
+            "0007",
+            "0025"
+          ],
+          "reactions_triggered": [
+            "electric_water_circuit",
+            "squirtle_surf",
+            "wood_bridge"
+          ]
+        },
+        {
+          "label": "without_reactions:electric_water_circuit+squirtle_surf",
+          "steps": 23,
+          "pushes": 9,
+          "skill_casts": 0,
+          "pokemon_used": [
+            "0007"
+          ],
+          "reactions_triggered": [
+            "wood_bridge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "chapter": 3,
+      "biome": "vermilion_ember",
+      "biome_name_zh": "枯叶火窟",
+      "title_zh": "棘火连燃",
+      "subtitle_zh": "枯叶火窟入口 · 荆棘链燃与火盆",
+      "hint_text_zh": "用小火龙的喷射火焰点燃干枯荆棘即可连锁清空整片荆棘，再点亮圣火台开启烈焰门。",
+      "party": [
+        "0004"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "thorn_chain_burn",
+        "brazier_lit"
+      ],
+      "width": 9,
+      "height": 7,
+      "boulders": 2,
+      "crates_count": 2,
+      "goals_count": 2,
+      "grid": [
+        "#########",
+        "#...#a###",
+        "#.@TTT.##",
+        "####T####",
+        "##..TBRG#",
+        "##..B.RG#",
+        "#########"
+      ],
+      "optimal_steps": 17,
+      "optimal_pushes": 5,
+      "optimal_skills": 2,
+      "par_steps": 20,
+      "solution": [
+        "SR",
+        "R",
+        "R",
+        "R",
+        "SU",
+        "L",
+        "D",
+        "D",
+        "R",
+        "R",
+        "L",
+        "L",
+        "L",
+        "D",
+        "R",
+        "R",
+        "R"
+      ],
+      "reactions_triggered": [
+        "brazier_lit",
+        "thorn_chain_burn"
+      ],
+      "pokemon_used": [
+        "0004"
+      ],
+      "approach_count": 1,
+      "multi_solution": false,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 17,
+          "pushes": 5,
+          "skill_casts": 2,
+          "pokemon_used": [
+            "0004"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "thorn_chain_burn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "chapter": 3,
+      "biome": "vermilion_ember",
+      "biome_name_zh": "枯叶火窟",
+      "title_zh": "火炬棱镜",
+      "subtitle_zh": "熔岩矿道 · 移动火炬与水枪折射",
+      "hint_text_zh": "先点燃木箱推近火盆开启烈焰门，再让杰尼龟朝棱镜喷水，一击同时冷却熔岩并熄灭燃烧木箱。",
+      "party": [
+        "0004",
+        "0007"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "ignited_torch",
+        "brazier_lit",
+        "prism_refraction",
+        "squirtle_cool_lava",
+        "squirtle_extinguish"
+      ],
+      "width": 10,
+      "height": 6,
+      "boulders": 3,
+      "crates_count": 3,
+      "goals_count": 2,
+      "grid": [
+        " ######## ",
+        "##@B..a###",
+        "####RPL.G#",
+        "#####L####",
+        "#####.BG##",
+        " ######## "
+      ],
+      "optimal_steps": 13,
+      "optimal_pushes": 6,
+      "optimal_skills": 2,
+      "par_steps": 15,
+      "solution": [
+        "SR",
+        "P:0007",
+        "R",
+        "R",
+        "D",
+        "SR",
+        "R",
+        "R",
+        "R",
+        "L",
+        "L",
+        "D",
+        "D",
+        "R"
+      ],
+      "reactions_triggered": [
+        "brazier_lit",
+        "ignited_torch",
+        "prism_refraction",
+        "squirtle_cool_lava",
+        "squirtle_extinguish"
+      ],
+      "pokemon_used": [
+        "0004",
+        "0007"
+      ],
+      "approach_count": 1,
+      "multi_solution": false,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 13,
+          "pushes": 6,
+          "skill_casts": 2,
+          "pokemon_used": [
+            "0004",
+            "0007"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "ignited_torch",
+            "prism_refraction",
+            "squirtle_cool_lava",
+            "squirtle_extinguish"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "chapter": 3,
+      "biome": "vermilion_ember",
+      "biome_name_zh": "枯叶火窟",
+      "title_zh": "裂焰双途",
+      "subtitle_zh": "火窟深处 · 飞跃熔岩与熄岩多解",
+      "hint_text_zh": "跨越熔岩裂谷既可用伊布电光一闪直接跃过，也可用杰尼龟水枪冷却成路，再烧荆棘点火盆破门。",
+      "party": [
+        "0004",
+        "0007",
+        "0133"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "eevee_vault",
+        "squirtle_cool_lava",
+        "thorn_chain_burn",
+        "brazier_lit"
+      ],
+      "width": 9,
+      "height": 7,
+      "boulders": 2,
+      "crates_count": 2,
+      "goals_count": 2,
+      "grid": [
+        "#########",
+        "#==##=a##",
+        "#@=L=TT##",
+        "#B=#==T##",
+        "#R=L=BRG#",
+        "#G####==#",
+        "#########"
+      ],
+      "optimal_steps": 16,
+      "optimal_pushes": 4,
+      "optimal_skills": 5,
+      "par_steps": 18,
+      "solution": [
+        "P:0133",
+        "R",
+        "SR",
+        "P:0004",
+        "SR",
+        "R",
+        "U",
+        "SR",
+        "P:0133",
+        "D",
+        "L",
+        "SL",
+        "L",
+        "D",
+        "D",
+        "R",
+        "SR",
+        "R",
+        "R"
+      ],
+      "reactions_triggered": [
+        "brazier_lit",
+        "eevee_vault",
+        "thorn_chain_burn"
+      ],
+      "pokemon_used": [
+        "0004",
+        "0133"
+      ],
+      "approach_count": 2,
+      "multi_solution": true,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 16,
+          "pushes": 4,
+          "skill_casts": 5,
+          "pokemon_used": [
+            "0004",
+            "0133"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "eevee_vault",
+            "thorn_chain_burn"
+          ]
+        },
+        {
+          "label": "without_reaction:eevee_vault",
+          "steps": 21,
+          "pushes": 4,
+          "skill_casts": 4,
+          "pokemon_used": [
+            "0004",
+            "0007"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "squirtle_cool_lava",
+            "thorn_chain_burn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "chapter": 4,
+      "biome": "seafoam_ice",
+      "biome_name_zh": "双子冰窟",
+      "title_zh": "熔冰定点",
+      "subtitle_zh": "双子冰窟入口 · 冰面制动与藤鞭",
+      "hint_text_zh": "先用小火龙融化关键一格冰面制造落脚制动点，拦住滑行的木箱，再用妙蛙种子拉出角落木箱。",
+      "party": [
+        "0004",
+        "0001"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "fire_brake_ice",
+        "vine_pull"
+      ],
+      "width": 8,
+      "height": 6,
+      "boulders": 2,
+      "crates_count": 2,
+      "goals_count": 2,
+      "grid": [
+        "########",
+        "#....GB#",
+        "#.##@###",
+        "#.BIIII#",
+        "####G###",
+        "########"
+      ],
+      "optimal_steps": 17,
+      "optimal_pushes": 2,
+      "optimal_skills": 2,
+      "par_steps": 20,
+      "solution": [
+        "SD",
+        "P:0001",
+        "U",
+        "L",
+        "L",
+        "L",
+        "D",
+        "D",
+        "R",
+        "L",
+        "U",
+        "U",
+        "R",
+        "R",
+        "R",
+        "SR",
+        "D",
+        "D"
+      ],
+      "reactions_triggered": [
+        "fire_brake_ice",
+        "vine_pull"
+      ],
+      "pokemon_used": [
+        "0004",
+        "0001"
+      ],
+      "approach_count": 1,
+      "multi_solution": false,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 17,
+          "pushes": 2,
+          "skill_casts": 2,
+          "pokemon_used": [
+            "0004",
+            "0001"
+          ],
+          "reactions_triggered": [
+            "fire_brake_ice",
+            "vine_pull"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "chapter": 4,
+      "biome": "seafoam_ice",
+      "biome_name_zh": "双子冰窟",
+      "title_zh": "冰火双桥",
+      "subtitle_zh": "寒潭岩隙 · 冰块造桥与冷岩",
+      "hint_text_zh": "先让皮卡丘借水面导通电网开门，再把冰块分别推入水面冻成冰桥、推入熔岩化为平地。",
+      "party": [
+        "0001",
+        "0025"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "electric_water_circuit",
+        "ice_bridge",
+        "ice_cools_lava",
+        "vine_pull"
+      ],
+      "width": 10,
+      "height": 8,
+      "boulders": 3,
+      "crates_count": 3,
+      "goals_count": 1,
+      "grid": [
+        "##########",
+        "####E#####",
+        "####W#####",
+        "#@F.W.FLC#",
+        "########.#",
+        "####F..G.#",
+        "####..####",
+        "##########"
+      ],
+      "optimal_steps": 13,
+      "optimal_pushes": 3,
+      "optimal_skills": 3,
+      "par_steps": 15,
+      "solution": [
+        "P:0025",
+        "SR",
+        "P:0001",
+        "R",
+        "R",
+        "R",
+        "R",
+        "R",
+        "R",
+        "D",
+        "D",
+        "L",
+        "SL",
+        "R",
+        "SL"
+      ],
+      "reactions_triggered": [
+        "electric_water_circuit",
+        "ice_bridge",
+        "ice_cools_lava",
+        "vine_pull"
+      ],
+      "pokemon_used": [
+        "0001",
+        "0025"
+      ],
+      "approach_count": 1,
+      "multi_solution": false,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 13,
+          "pushes": 3,
+          "skill_casts": 3,
+          "pokemon_used": [
+            "0001",
+            "0025"
+          ],
+          "reactions_triggered": [
+            "electric_water_circuit",
+            "ice_bridge",
+            "ice_cools_lava",
+            "vine_pull"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "chapter": 4,
+      "biome": "seafoam_ice",
+      "biome_name_zh": "双子冰窟",
+      "title_zh": "融冰通电",
+      "subtitle_zh": "双子冰窟核心 · 融冰导电多解局",
+      "hint_text_zh": "小火龙融化冰块化成导电水潭供皮卡丘通电，或改用杰尼龟喷水铺路，下层熔岩也有水枪与冰块双解法。",
+      "party": [
+        "0004",
+        "0025",
+        "0007"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "ice_melts_to_water",
+        "electric_water_circuit",
+        "squirtle_puddle",
+        "squirtle_cool_lava",
+        "ice_cools_lava"
+      ],
+      "width": 10,
+      "height": 7,
+      "boulders": 3,
+      "crates_count": 3,
+      "goals_count": 1,
+      "grid": [
+        "##########",
+        "###.E#####",
+        "#=@=F#####",
+        "#C########",
+        "#=B=FLG###",
+        "#=====####",
+        "##########"
+      ],
+      "optimal_steps": 16,
+      "optimal_pushes": 2,
+      "optimal_skills": 3,
+      "par_steps": 18,
+      "solution": [
+        "SR",
+        "P:0025",
+        "SR",
+        "P:0007",
+        "L",
+        "D",
+        "D",
+        "D",
+        "R",
+        "R",
+        "R",
+        "R",
+        "SU",
+        "L",
+        "L",
+        "U",
+        "R",
+        "R"
+      ],
+      "reactions_triggered": [
+        "electric_water_circuit",
+        "ice_melts_to_water",
+        "squirtle_cool_lava"
+      ],
+      "pokemon_used": [
+        "0004",
+        "0025",
+        "0007"
+      ],
+      "approach_count": 4,
+      "multi_solution": true,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 16,
+          "pushes": 2,
+          "skill_casts": 3,
+          "pokemon_used": [
+            "0004",
+            "0025",
+            "0007"
+          ],
+          "reactions_triggered": [
+            "electric_water_circuit",
+            "ice_melts_to_water",
+            "squirtle_cool_lava"
+          ]
+        },
+        {
+          "label": "without_reaction:electric_water_circuit",
+          "steps": 19,
+          "pushes": 2,
+          "skill_casts": 2,
+          "pokemon_used": [
+            "0025",
+            "0007"
+          ],
+          "reactions_triggered": [
+            "electric_direct",
+            "squirtle_cool_lava"
+          ]
+        },
+        {
+          "label": "without_reaction:ice_melts_to_water",
+          "steps": 18,
+          "pushes": 2,
+          "skill_casts": 3,
+          "pokemon_used": [
+            "0025",
+            "0007"
+          ],
+          "reactions_triggered": [
+            "electric_water_circuit",
+            "squirtle_cool_lava",
+            "squirtle_puddle"
+          ]
+        },
+        {
+          "label": "without_reaction:squirtle_cool_lava",
+          "steps": 19,
+          "pushes": 5,
+          "skill_casts": 2,
+          "pokemon_used": [
+            "0004",
+            "0025"
+          ],
+          "reactions_triggered": [
+            "electric_water_circuit",
+            "ice_cools_lava",
+            "ice_melts_to_water"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "chapter": 5,
+      "biome": "violet_wind",
+      "biome_name_zh": "桔梗风塔",
+      "title_zh": "迎风铁盾",
+      "subtitle_zh": "以重铁镇狂风",
+      "hint_text_zh": "重铁箱完全免疫强风，先让腕力将它推入风道截停木箱，再用皮卡丘激活电门。",
+      "party": [
+        "0066",
+        "0025"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "machop_heavy_push",
+        "wind_metal_shield",
+        "electric_direct"
+      ],
+      "width": 9,
+      "height": 7,
+      "boulders": 2,
+      "crates_count": 2,
+      "goals_count": 1,
+      "grid": [
+        "#########",
+        "#...#E..#",
+        "#.....M@#",
+        "#.B>>>>##",
+        "#####C###",
+        "#####G###",
+        "#########"
+      ],
+      "optimal_steps": 15,
+      "optimal_pushes": 3,
+      "optimal_skills": 2,
+      "par_steps": 17,
+      "solution": [
+        "P:0025",
+        "U",
+        "SL",
+        "P:0066",
+        "L",
+        "D",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "D",
+        "R",
+        "R",
+        "U",
+        "R",
+        "SD"
+      ],
+      "reactions_triggered": [
+        "electric_direct",
+        "machop_heavy_push",
+        "machop_power_launch",
+        "wind_metal_shield"
+      ],
+      "pokemon_used": [
+        "0066",
+        "0025"
+      ],
+      "approach_count": 3,
+      "multi_solution": true,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 15,
+          "pushes": 3,
+          "skill_casts": 2,
+          "pokemon_used": [
+            "0066",
+            "0025"
+          ],
+          "reactions_triggered": [
+            "electric_direct",
+            "machop_heavy_push",
+            "machop_power_launch",
+            "wind_metal_shield"
+          ]
+        },
+        {
+          "label": "without_reaction:electric_direct",
+          "steps": 22,
+          "pushes": 9,
+          "skill_casts": 4,
+          "pokemon_used": [
+            "0066",
+            "0025"
+          ],
+          "reactions_triggered": [
+            "electric_metal_circuit",
+            "machop_double_shove",
+            "machop_heavy_push",
+            "machop_power_launch",
+            "wind_metal_shield"
+          ]
+        },
+        {
+          "label": "without_reaction:machop_power_launch",
+          "steps": 16,
+          "pushes": 4,
+          "skill_casts": 1,
+          "pokemon_used": [
+            "0066",
+            "0025"
+          ],
+          "reactions_triggered": [
+            "electric_direct",
+            "machop_heavy_push",
+            "wind_metal_shield"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "chapter": 5,
+      "biome": "violet_wind",
+      "biome_name_zh": "桔梗风塔",
+      "title_zh": "逆风藤索",
+      "subtitle_zh": "铁盾截风，飞跃牵引",
+      "hint_text_zh": "先推重铁箱入风道停稳木箱，再让伊布跃过水道，由妙蛙种子隔水用藤鞭拉箱归位。",
+      "party": [
+        "0066",
+        "0001",
+        "0133"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "wind_metal_shield",
+        "eevee_vault",
+        "vine_pull",
+        "machop_heavy_push"
+      ],
+      "width": 10,
+      "height": 8,
+      "boulders": 2,
+      "crates_count": 2,
+      "goals_count": 1,
+      "grid": [
+        "##########",
+        "#..W.#####",
+        "#..#G#####",
+        "#..#W#####",
+        "#@B>>>>###",
+        "#...#M####",
+        "#.....####",
+        "##########"
+      ],
+      "optimal_steps": 20,
+      "optimal_pushes": 2,
+      "optimal_skills": 2,
+      "par_steps": 23,
+      "solution": [
+        "D",
+        "D",
+        "R",
+        "R",
+        "R",
+        "R",
+        "U",
+        "P:0133",
+        "D",
+        "L",
+        "L",
+        "U",
+        "L",
+        "L",
+        "U",
+        "R",
+        "U",
+        "U",
+        "U",
+        "SR",
+        "P:0001",
+        "SD"
+      ],
+      "reactions_triggered": [
+        "eevee_vault",
+        "machop_heavy_push",
+        "vine_pull",
+        "wind_metal_shield"
+      ],
+      "pokemon_used": [
+        "0066",
+        "0001",
+        "0133"
+      ],
+      "approach_count": 1,
+      "multi_solution": false,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 20,
+          "pushes": 2,
+          "skill_casts": 2,
+          "pokemon_used": [
+            "0066",
+            "0001",
+            "0133"
+          ],
+          "reactions_triggered": [
+            "eevee_vault",
+            "machop_heavy_push",
+            "vine_pull",
+            "wind_metal_shield"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "chapter": 5,
+      "biome": "violet_wind",
+      "biome_name_zh": "桔梗风塔",
+      "title_zh": "风雷铁桥",
+      "subtitle_zh": "挡风导电，一石二鸟",
+      "hint_text_zh": "将重铁箱推至风道中紧邻线圈的位置，它既能挡住强风截停木箱，又能为十万伏特导电开门。",
+      "party": [
+        "0066",
+        "0025",
+        "0133"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "wind_metal_shield",
+        "electric_metal_circuit",
+        "machop_heavy_push",
+        "eevee_vault"
+      ],
+      "width": 11,
+      "height": 7,
+      "boulders": 2,
+      "crates_count": 2,
+      "goals_count": 1,
+      "grid": [
+        "###########",
+        "#......####",
+        "#..W.M.####",
+        "#@B>>>>>>v#",
+        "######CE#W#",
+        "######G####",
+        "###########"
+      ],
+      "optimal_steps": 18,
+      "optimal_pushes": 5,
+      "optimal_skills": 6,
+      "par_steps": 21,
+      "solution": [
+        "P:0133",
+        "U",
+        "R",
+        "SR",
+        "P:0066",
+        "U",
+        "R",
+        "D",
+        "P:0133",
+        "L",
+        "SL",
+        "P:0066",
+        "L",
+        "D",
+        "R",
+        "R",
+        "SR",
+        "SR",
+        "P:0025",
+        "SR",
+        "P:0066",
+        "U",
+        "R",
+        "SD"
+      ],
+      "reactions_triggered": [
+        "eevee_vault",
+        "electric_metal_circuit",
+        "machop_double_shove",
+        "machop_heavy_push",
+        "machop_power_launch",
+        "wind_metal_shield"
+      ],
+      "pokemon_used": [
+        "0066",
+        "0025",
+        "0133"
+      ],
+      "approach_count": 4,
+      "multi_solution": true,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 18,
+          "pushes": 5,
+          "skill_casts": 6,
+          "pokemon_used": [
+            "0066",
+            "0025",
+            "0133"
+          ],
+          "reactions_triggered": [
+            "eevee_vault",
+            "electric_metal_circuit",
+            "machop_double_shove",
+            "machop_heavy_push",
+            "machop_power_launch",
+            "wind_metal_shield"
+          ]
+        },
+        {
+          "label": "without_reaction:eevee_vault",
+          "steps": 22,
+          "pushes": 5,
+          "skill_casts": 4,
+          "pokemon_used": [
+            "0066",
+            "0025"
+          ],
+          "reactions_triggered": [
+            "electric_metal_circuit",
+            "machop_double_shove",
+            "machop_heavy_push",
+            "machop_power_launch",
+            "wind_metal_shield"
+          ]
+        },
+        {
+          "label": "without_reaction:machop_double_shove",
+          "steps": 21,
+          "pushes": 4,
+          "skill_casts": 5,
+          "pokemon_used": [
+            "0066",
+            "0025",
+            "0133"
+          ],
+          "reactions_triggered": [
+            "eevee_vault",
+            "electric_metal_circuit",
+            "machop_heavy_push",
+            "machop_power_launch",
+            "wind_metal_shield"
+          ]
+        },
+        {
+          "label": "without_reaction:machop_power_launch",
+          "steps": 19,
+          "pushes": 6,
+          "skill_casts": 5,
+          "pokemon_used": [
+            "0066",
+            "0025",
+            "0133"
+          ],
+          "reactions_triggered": [
+            "eevee_vault",
+            "electric_metal_circuit",
+            "machop_double_shove",
+            "machop_heavy_push",
+            "wind_metal_shield"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "chapter": 6,
+      "biome": "goldenrod_prism",
+      "biome_name_zh": "满金棱镜馆",
+      "title_zh": "四向雷棱",
+      "subtitle_zh": "妙蛙拉棱，雷光四射",
+      "hint_text_zh": "先用妙蛙种子拉出元素棱镜并推至双门交叉点，再踩住压板隔水放电折射点亮双线圈。",
+      "party": [
+        "0025",
+        "0001"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "prism_refraction",
+        "electric_direct",
+        "vine_pull"
+      ],
+      "width": 10,
+      "height": 7,
+      "boulders": 1,
+      "crates_count": 1,
+      "goals_count": 1,
+      "grid": [
+        "##########",
+        "######E###",
+        "#....#D###",
+        "#pW@...CG#",
+        "###..#D###",
+        "###.P#E###",
+        "##########"
+      ],
+      "optimal_steps": 22,
+      "optimal_pushes": 4,
+      "optimal_skills": 2,
+      "par_steps": 25,
+      "solution": [
+        "P:0001",
+        "U",
+        "R",
+        "SD",
+        "P:0025",
+        "L",
+        "D",
+        "R",
+        "R",
+        "L",
+        "U",
+        "L",
+        "L",
+        "L",
+        "D",
+        "SR",
+        "U",
+        "R",
+        "R",
+        "D",
+        "R",
+        "R",
+        "R",
+        "R"
+      ],
+      "reactions_triggered": [
+        "electric_direct",
+        "prism_refraction",
+        "vine_pull"
+      ],
+      "pokemon_used": [
+        "0025",
+        "0001"
+      ],
+      "approach_count": 1,
+      "multi_solution": false,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 22,
+          "pushes": 4,
+          "skill_casts": 2,
+          "pokemon_used": [
+            "0025",
+            "0001"
+          ],
+          "reactions_triggered": [
+            "electric_direct",
+            "prism_refraction",
+            "vine_pull"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "chapter": 6,
+      "biome": "goldenrod_prism",
+      "biome_name_zh": "满金棱镜馆",
+      "title_zh": "烈焰分光",
+      "subtitle_zh": "三格折火，焚棘燃盆",
+      "hint_text_zh": "喷射火焰经棱镜折射可延伸至三格，把棱镜拉出并摆正中轴，一发同时点亮火盆并烧毁荆棘。",
+      "party": [
+        "0004",
+        "0001"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "prism_refraction",
+        "brazier_lit",
+        "thorn_chain_burn",
+        "vine_pull"
+      ],
+      "width": 10,
+      "height": 9,
+      "boulders": 1,
+      "crates_count": 1,
+      "goals_count": 1,
+      "grid": [
+        "##########",
+        "####a#####",
+        "####W#####",
+        "#...W#####",
+        "#.....RTG#",
+        "##..W##T##",
+        "##P@W##T##",
+        "####TTTT##",
+        "##########"
+      ],
+      "optimal_steps": 14,
+      "optimal_pushes": 6,
+      "optimal_skills": 2,
+      "par_steps": 16,
+      "solution": [
+        "P:0001",
+        "U",
+        "U",
+        "U",
+        "L",
+        "SD",
+        "P:0004",
+        "L",
+        "D",
+        "R",
+        "R",
+        "SR",
+        "R",
+        "R",
+        "R",
+        "R"
+      ],
+      "reactions_triggered": [
+        "brazier_lit",
+        "prism_refraction",
+        "thorn_chain_burn",
+        "vine_pull"
+      ],
+      "pokemon_used": [
+        "0004",
+        "0001"
+      ],
+      "approach_count": 1,
+      "multi_solution": false,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 14,
+          "pushes": 6,
+          "skill_casts": 2,
+          "pokemon_used": [
+            "0004",
+            "0001"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "prism_refraction",
+            "thorn_chain_burn",
+            "vine_pull"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "chapter": 6,
+      "biome": "goldenrod_prism",
+      "biome_name_zh": "满金棱镜馆",
+      "title_zh": "三元棱镜殿",
+      "subtitle_zh": "水火雷折射，双门任行",
+      "hint_text_zh": "将棱镜推至中枢，杰尼龟水枪折射既能冷却熔岩又能溅出水洼，再任选火门或电门破关。",
+      "party": [
+        "0007",
+        "0004",
+        "0025"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "prism_refraction",
+        "squirtle_cool_lava",
+        "squirtle_puddle",
+        "electric_water_circuit",
+        "brazier_lit"
+      ],
+      "width": 10,
+      "height": 7,
+      "boulders": 2,
+      "crates_count": 2,
+      "goals_count": 1,
+      "grid": [
+        "##########",
+        "###a######",
+        "###W.R.###",
+        "#@P.L#.BG#",
+        "###..C.###",
+        "###E######",
+        "##########"
+      ],
+      "optimal_steps": 10,
+      "optimal_pushes": 3,
+      "optimal_skills": 2,
+      "par_steps": 12,
+      "solution": [
+        "R",
+        "SR",
+        "R",
+        "D",
+        "R",
+        "P:0025",
+        "SL",
+        "R",
+        "R",
+        "U",
+        "R"
+      ],
+      "reactions_triggered": [
+        "electric_water_circuit",
+        "prism_refraction",
+        "squirtle_cool_lava",
+        "squirtle_puddle",
+        "squirtle_surf"
+      ],
+      "pokemon_used": [
+        "0007",
+        "0025"
+      ],
+      "approach_count": 3,
+      "multi_solution": true,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 10,
+          "pushes": 3,
+          "skill_casts": 2,
+          "pokemon_used": [
+            "0007",
+            "0025"
+          ],
+          "reactions_triggered": [
+            "electric_water_circuit",
+            "prism_refraction",
+            "squirtle_cool_lava",
+            "squirtle_puddle",
+            "squirtle_surf"
+          ]
+        },
+        {
+          "label": "without_reaction:electric_water_circuit",
+          "steps": 10,
+          "pushes": 3,
+          "skill_casts": 2,
+          "pokemon_used": [
+            "0007",
+            "0025"
+          ],
+          "reactions_triggered": [
+            "electric_direct",
+            "prism_refraction",
+            "squirtle_cool_lava"
+          ]
+        },
+        {
+          "label": "without_pokemon:0025",
+          "steps": 10,
+          "pushes": 3,
+          "skill_casts": 2,
+          "pokemon_used": [
+            "0007",
+            "0004"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "prism_refraction",
+            "squirtle_cool_lava",
+            "squirtle_surf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "chapter": 7,
+      "biome": "saffron_psychic",
+      "biome_name_zh": "金黄格斗馆",
+      "title_zh": "怪力双推道场",
+      "subtitle_zh": "铁箱叠阵·一推破廊",
+      "hint_text_zh": "狭长道场里木箱与重铁箱紧贴成列，用腕力的怪力双推一并推出窄廊，再分别推入目标机关。",
+      "party": [
+        "0066"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "machop_double_shove",
+        "machop_heavy_push"
+      ],
+      "width": 11,
+      "height": 6,
+      "boulders": 2,
+      "crates_count": 2,
+      "goals_count": 2,
+      "grid": [
+        "###########",
+        "#####..#G.#",
+        "#@.BM.....#",
+        "#####..#..#",
+        "#####.G...#",
+        "###########"
+      ],
+      "optimal_steps": 20,
+      "optimal_pushes": 7,
+      "optimal_skills": 3,
+      "par_steps": 23,
+      "solution": [
+        "R",
+        "SR",
+        "SR",
+        "SR",
+        "U",
+        "R",
+        "D",
+        "R",
+        "L",
+        "L",
+        "D",
+        "D",
+        "R",
+        "R",
+        "R",
+        "U",
+        "U",
+        "L",
+        "L",
+        "D"
+      ],
+      "reactions_triggered": [
+        "machop_double_shove",
+        "machop_heavy_push"
+      ],
+      "pokemon_used": [
+        "0066"
+      ],
+      "approach_count": 1,
+      "multi_solution": false,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 20,
+          "pushes": 7,
+          "skill_casts": 3,
+          "pokemon_used": [
+            "0066"
+          ],
+          "reactions_triggered": [
+            "machop_double_shove",
+            "machop_heavy_push"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "chapter": 7,
+      "biome": "saffron_psychic",
+      "biome_name_zh": "金黄格斗馆",
+      "title_zh": "超能跃迁擂台",
+      "subtitle_zh": "劲力投箱·双阵瞬移",
+      "hint_text_zh": "强风会吹偏普通推箱，用腕力的劲力击飞让木箱越风跃入传送阵，再切换伊布闪身跨水进入另一组传送门。",
+      "party": [
+        "0066",
+        "0133"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "machop_power_launch",
+        "eevee_vault"
+      ],
+      "width": 11,
+      "height": 8,
+      "boulders": 2,
+      "crates_count": 2,
+      "goals_count": 2,
+      "grid": [
+        "###########",
+        "#####..4..#",
+        "#@Bv1#.2..#",
+        "#.#.##.G#.#",
+        "#..###..B.#",
+        "#W####....#",
+        "#3####.G..#",
+        "###########"
+      ],
+      "optimal_steps": 18,
+      "optimal_pushes": 4,
+      "optimal_skills": 9,
+      "par_steps": 21,
+      "solution": [
+        "SR",
+        "P:0133",
+        "L",
+        "D",
+        "D",
+        "SD",
+        "SD",
+        "D",
+        "SR",
+        "L",
+        "SL",
+        "P:0066",
+        "U",
+        "R",
+        "SD",
+        "P:0133",
+        "U",
+        "SU",
+        "SU",
+        "SD",
+        "D"
+      ],
+      "reactions_triggered": [
+        "eevee_vault",
+        "machop_power_launch"
+      ],
+      "pokemon_used": [
+        "0066",
+        "0133"
+      ],
+      "approach_count": 1,
+      "multi_solution": false,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 18,
+          "pushes": 4,
+          "skill_casts": 9,
+          "pokemon_used": [
+            "0066",
+            "0133"
+          ],
+          "reactions_triggered": [
+            "eevee_vault",
+            "machop_power_launch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "chapter": 7,
+      "biome": "saffron_psychic",
+      "biome_name_zh": "金黄格斗馆",
+      "title_zh": "金黄双阵总馆",
+      "subtitle_zh": "铁箱导电·破风多解",
+      "hint_text_zh": "重铁箱既能顶住强风又能导电激活隐藏线圈打开电闸，你可以劲力投箱配合伊布跃水，也能巧借铁箱挡风另辟蹊径。",
+      "party": [
+        "0066",
+        "0025",
+        "0133"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "electric_metal_circuit",
+        "machop_power_launch",
+        "eevee_vault",
+        "wind_metal_shield"
+      ],
+      "width": 12,
+      "height": 8,
+      "boulders": 2,
+      "crates_count": 2,
+      "goals_count": 1,
+      "grid": [
+        "############",
+        "###E##.....#",
+        "#@M<##..24.#",
+        "#..#####C###",
+        "#.Bv1#.....#",
+        "#W...#...G.#",
+        "#3...#.....#",
+        "############"
+      ],
+      "optimal_steps": 18,
+      "optimal_pushes": 6,
+      "optimal_skills": 3,
+      "par_steps": 21,
+      "solution": [
+        "R",
+        "P:0025",
+        "SR",
+        "P:0066",
+        "D",
+        "L",
+        "D",
+        "SR",
+        "P:0133",
+        "L",
+        "SD",
+        "U",
+        "L",
+        "D",
+        "D",
+        "U",
+        "D",
+        "D",
+        "L",
+        "D",
+        "R"
+      ],
+      "reactions_triggered": [
+        "eevee_vault",
+        "electric_metal_circuit",
+        "machop_heavy_push",
+        "machop_power_launch",
+        "wind_metal_shield"
+      ],
+      "pokemon_used": [
+        "0066",
+        "0025",
+        "0133"
+      ],
+      "approach_count": 5,
+      "multi_solution": true,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 18,
+          "pushes": 6,
+          "skill_casts": 3,
+          "pokemon_used": [
+            "0066",
+            "0025",
+            "0133"
+          ],
+          "reactions_triggered": [
+            "eevee_vault",
+            "electric_metal_circuit",
+            "machop_heavy_push",
+            "machop_power_launch",
+            "wind_metal_shield"
+          ]
+        },
+        {
+          "label": "without_reaction:eevee_vault",
+          "steps": 19,
+          "pushes": 6,
+          "skill_casts": 2,
+          "pokemon_used": [
+            "0066",
+            "0025"
+          ],
+          "reactions_triggered": [
+            "electric_metal_circuit",
+            "machop_heavy_push",
+            "machop_power_launch",
+            "wind_metal_shield"
+          ]
+        },
+        {
+          "label": "without_reaction:electric_metal_circuit",
+          "steps": 18,
+          "pushes": 5,
+          "skill_casts": 5,
+          "pokemon_used": [
+            "0066",
+            "0025",
+            "0133"
+          ],
+          "reactions_triggered": [
+            "eevee_vault",
+            "electric_direct",
+            "machop_power_launch",
+            "wind_metal_shield"
+          ]
+        },
+        {
+          "label": "without_reaction:machop_power_launch",
+          "steps": 25,
+          "pushes": 8,
+          "skill_casts": 1,
+          "pokemon_used": [
+            "0066",
+            "0025"
+          ],
+          "reactions_triggered": [
+            "electric_metal_circuit",
+            "machop_heavy_push",
+            "wind_metal_shield"
+          ]
+        },
+        {
+          "label": "without_pokemon:0066",
+          "steps": 25,
+          "pushes": 7,
+          "skill_casts": 3,
+          "pokemon_used": [
+            "0025",
+            "0133"
+          ],
+          "reactions_triggered": [
+            "eevee_vault",
+            "electric_direct",
+            "wind_metal_shield"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "chapter": 8,
+      "biome": "fuchsia_fortress",
+      "biome_name_zh": "浅红机关城",
+      "title_zh": "浅红三重机关",
+      "subtitle_zh": "压板通电·引火牵箱",
+      "hint_text_zh": "先用压板开启橙门让皮卡丘借水流导电开电闸，再点亮火盆开启红门，最后由妙蛙种子隔墙藤鞭拉出深处木箱。",
+      "party": [
+        "0025",
+        "0004",
+        "0001"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "electric_water_circuit",
+        "brazier_lit",
+        "vine_pull"
+      ],
+      "width": 10,
+      "height": 7,
+      "boulders": 2,
+      "crates_count": 2,
+      "goals_count": 1,
+      "grid": [
+        "##########",
+        "#####a####",
+        "#..@C.RB##",
+        "#.B.######",
+        "#.p.DWWWE#",
+        "#...DG.###",
+        "##########"
+      ],
+      "optimal_steps": 24,
+      "optimal_pushes": 5,
+      "optimal_skills": 6,
+      "par_steps": 28,
+      "solution": [
+        "L",
+        "D",
+        "D",
+        "SR",
+        "P:0004",
+        "U",
+        "U",
+        "R",
+        "R",
+        "R",
+        "SU",
+        "P:0001",
+        "L",
+        "SR",
+        "L",
+        "L",
+        "SR",
+        "L",
+        "SR",
+        "D",
+        "D",
+        "D",
+        "R",
+        "SU",
+        "R",
+        "R"
+      ],
+      "reactions_triggered": [
+        "brazier_lit",
+        "electric_water_circuit",
+        "vine_pull"
+      ],
+      "pokemon_used": [
+        "0025",
+        "0004",
+        "0001"
+      ],
+      "approach_count": 1,
+      "multi_solution": false,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 24,
+          "pushes": 5,
+          "skill_casts": 6,
+          "pokemon_used": [
+            "0025",
+            "0004",
+            "0001"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "electric_water_circuit",
+            "vine_pull"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "chapter": 8,
+      "biome": "fuchsia_fortress",
+      "biome_name_zh": "浅红机关城",
+      "title_zh": "忍火潜行密道",
+      "subtitle_zh": "移动火炬·跃箱冷岩",
+      "hint_text_zh": "用杰尼龟冷却密道岩浆、小火龙点燃木箱当移动火炬照亮深处火盆，并善用伊布电光一闪越过障碍从后方推箱。",
+      "party": [
+        "0004",
+        "0007",
+        "0133"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "ignited_torch",
+        "brazier_lit",
+        "eevee_vault",
+        "squirtle_cool_lava"
+      ],
+      "width": 11,
+      "height": 6,
+      "boulders": 2,
+      "crates_count": 2,
+      "goals_count": 2,
+      "grid": [
+        "###########",
+        "######a####",
+        "#.B.L.G####",
+        "#.##W######",
+        "#@..W.RGB.#",
+        "###########"
+      ],
+      "optimal_steps": 18,
+      "optimal_pushes": 5,
+      "optimal_skills": 5,
+      "par_steps": 21,
+      "solution": [
+        "U",
+        "U",
+        "SR",
+        "P:0133",
+        "SR",
+        "P:0007",
+        "SR",
+        "P:0133",
+        "SL",
+        "P:0007",
+        "R",
+        "R",
+        "R",
+        "R",
+        "L",
+        "D",
+        "D",
+        "R",
+        "P:0133",
+        "R",
+        "R",
+        "SR",
+        "L"
+      ],
+      "reactions_triggered": [
+        "brazier_lit",
+        "eevee_vault",
+        "ignited_torch",
+        "squirtle_cool_lava",
+        "squirtle_surf"
+      ],
+      "pokemon_used": [
+        "0004",
+        "0007",
+        "0133"
+      ],
+      "approach_count": 3,
+      "multi_solution": true,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 18,
+          "pushes": 5,
+          "skill_casts": 5,
+          "pokemon_used": [
+            "0004",
+            "0007",
+            "0133"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "eevee_vault",
+            "ignited_torch",
+            "squirtle_cool_lava",
+            "squirtle_surf"
+          ]
+        },
+        {
+          "label": "without_reaction:ignited_torch",
+          "steps": 20,
+          "pushes": 5,
+          "skill_casts": 7,
+          "pokemon_used": [
+            "0004",
+            "0007",
+            "0133"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "eevee_vault",
+            "squirtle_cool_lava",
+            "squirtle_surf"
+          ]
+        },
+        {
+          "label": "without_reaction:squirtle_surf",
+          "steps": 23,
+          "pushes": 5,
+          "skill_casts": 6,
+          "pokemon_used": [
+            "0004",
+            "0007",
+            "0133"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "eevee_vault",
+            "ignited_torch",
+            "squirtle_cool_lava"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "chapter": 8,
+      "biome": "fuchsia_fortress",
+      "biome_name_zh": "浅红机关城",
+      "title_zh": "五道试炼神殿",
+      "subtitle_zh": "百变化学·多解破殿",
+      "hint_text_zh": "水渠、荆棘与电闸交错成开放试炼殿，无论搭木桥冰桥、伊布跃水接藤鞭、烧棘绕行还是通电开闸，任选你的解法过关。",
+      "party": [
+        "0025",
+        "0004",
+        "0001",
+        "0007",
+        "0133"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "eevee_vault",
+        "vine_pull",
+        "wood_bridge",
+        "ice_bridge",
+        "electric_water_circuit"
+      ],
+      "width": 11,
+      "height": 7,
+      "boulders": 2,
+      "crates_count": 2,
+      "goals_count": 1,
+      "grid": [
+        "###########",
+        "####==T==##",
+        "#===B=W==##",
+        "#=#==FWG==#",
+        "#@#===E===#",
+        "####==C==##",
+        "###########"
+      ],
+      "optimal_steps": 9,
+      "optimal_pushes": 0,
+      "optimal_skills": 3,
+      "par_steps": 11,
+      "solution": [
+        "P:0133",
+        "U",
+        "U",
+        "R",
+        "R",
+        "SR",
+        "SR",
+        "P:0001",
+        "D",
+        "R",
+        "SL"
+      ],
+      "reactions_triggered": [
+        "eevee_vault",
+        "vine_pull"
+      ],
+      "pokemon_used": [
+        "0001",
+        "0133"
+      ],
+      "approach_count": 5,
+      "multi_solution": true,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 9,
+          "pushes": 0,
+          "skill_casts": 3,
+          "pokemon_used": [
+            "0001",
+            "0133"
+          ],
+          "reactions_triggered": [
+            "eevee_vault",
+            "vine_pull"
+          ]
+        },
+        {
+          "label": "without_reaction:eevee_vault",
+          "steps": 12,
+          "pushes": 2,
+          "skill_casts": 2,
+          "pokemon_used": [
+            "0025",
+            "0001"
+          ],
+          "reactions_triggered": [
+            "electric_water_circuit",
+            "vine_pull",
+            "wood_bridge"
+          ]
+        },
+        {
+          "label": "without_reaction:vine_pull",
+          "steps": 13,
+          "pushes": 4,
+          "skill_casts": 2,
+          "pokemon_used": [
+            "0025",
+            "0133"
+          ],
+          "reactions_triggered": [
+            "eevee_vault",
+            "electric_water_circuit",
+            "ice_bridge"
+          ]
+        },
+        {
+          "label": "without_pokemon:0133",
+          "steps": 11,
+          "pushes": 2,
+          "skill_casts": 1,
+          "pokemon_used": [
+            "0001"
+          ],
+          "reactions_triggered": [
+            "vine_pull",
+            "wood_bridge"
+          ]
+        },
+        {
+          "label": "without_reactions:eevee_vault+vine_pull+wood_bridge",
+          "steps": 16,
+          "pushes": 4,
+          "skill_casts": 1,
+          "pokemon_used": [
+            "0025"
+          ],
+          "reactions_triggered": [
+            "electric_water_circuit",
+            "ice_bridge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "chapter": 9,
+      "biome": "blackthorn_dragon",
+      "biome_name_zh": "烟墨龙穴",
+      "title_zh": "冰火龙泉阵",
+      "subtitle_zh": "融冰导电，以寒息熄熔岩",
+      "hint_text_zh": "先让小火龙隔水融化冰块接通导电水路开启电门，再用藤鞭拉出第二块冰浇灭熔岩并点燃火盆。",
+      "party": [
+        "0004",
+        "0025",
+        "0001"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "ice_melts_to_water",
+        "electric_water_circuit",
+        "ice_cools_lava",
+        "brazier_lit",
+        "vine_pull"
+      ],
+      "width": 10,
+      "height": 7,
+      "boulders": 3,
+      "crates_count": 3,
+      "goals_count": 1,
+      "grid": [
+        "##########",
+        "###E######",
+        "#@WF#.F#a#",
+        "#..##..L.#",
+        "#..BC..#.#",
+        "#...#..RG#",
+        "##########"
+      ],
+      "optimal_steps": 25,
+      "optimal_pushes": 7,
+      "optimal_skills": 4,
+      "par_steps": 29,
+      "solution": [
+        "SR",
+        "P:0025",
+        "SR",
+        "P:0001",
+        "D",
+        "D",
+        "R",
+        "R",
+        "R",
+        "R",
+        "U",
+        "R",
+        "D",
+        "SU",
+        "P:0004",
+        "L",
+        "U",
+        "R",
+        "R",
+        "R",
+        "SU",
+        "L",
+        "L",
+        "D",
+        "L",
+        "D",
+        "R",
+        "R"
+      ],
+      "reactions_triggered": [
+        "brazier_lit",
+        "electric_water_circuit",
+        "ice_cools_lava",
+        "ice_melts_to_water",
+        "vine_pull"
+      ],
+      "pokemon_used": [
+        "0004",
+        "0025",
+        "0001"
+      ],
+      "approach_count": 2,
+      "multi_solution": true,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 25,
+          "pushes": 7,
+          "skill_casts": 4,
+          "pokemon_used": [
+            "0004",
+            "0025",
+            "0001"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "electric_water_circuit",
+            "ice_cools_lava",
+            "ice_melts_to_water",
+            "vine_pull"
+          ]
+        },
+        {
+          "label": "without_reaction:electric_water_circuit",
+          "steps": 45,
+          "pushes": 10,
+          "skill_casts": 6,
+          "pokemon_used": [
+            "0004",
+            "0025",
+            "0001"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "electric_direct",
+            "ice_cools_lava",
+            "vine_pull",
+            "wood_bridge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "chapter": 9,
+      "biome": "blackthorn_dragon",
+      "biome_name_zh": "烟墨龙穴",
+      "title_zh": "御风棱镜殿",
+      "subtitle_zh": "重铁镇风，折射雷火双印",
+      "hint_text_zh": "用腕力推铁箱卡住风口下方当作挡风墙，把元素棱镜经传送阵送入水潭秘室，再隔水用雷火折射双开闸门。",
+      "party": [
+        "0066",
+        "0025",
+        "0004",
+        "0001"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "machop_heavy_push",
+        "wind_metal_shield",
+        "prism_refraction",
+        "brazier_lit"
+      ],
+      "width": 12,
+      "height": 7,
+      "boulders": 3,
+      "crates_count": 3,
+      "goals_count": 1,
+      "grid": [
+        "############",
+        "########E###",
+        "#@.##..W2a##",
+        "#.Pv...#####",
+        "#.M.#..1CRG#",
+        "######B#####",
+        "############"
+      ],
+      "optimal_steps": 26,
+      "optimal_pushes": 10,
+      "optimal_skills": 5,
+      "par_steps": 30,
+      "solution": [
+        "D",
+        "D",
+        "R",
+        "L",
+        "U",
+        "R",
+        "R",
+        "SR",
+        "P:0001",
+        "R",
+        "U",
+        "R",
+        "D",
+        "L",
+        "D",
+        "R",
+        "U",
+        "U",
+        "SD",
+        "P:0004",
+        "SR",
+        "P:0025",
+        "SR",
+        "P:0066",
+        "D",
+        "L",
+        "D",
+        "R",
+        "R",
+        "SR"
+      ],
+      "reactions_triggered": [
+        "brazier_lit",
+        "electric_direct",
+        "machop_heavy_push",
+        "machop_power_launch",
+        "prism_refraction",
+        "vine_pull",
+        "wind_metal_shield"
+      ],
+      "pokemon_used": [
+        "0066",
+        "0025",
+        "0004",
+        "0001"
+      ],
+      "approach_count": 3,
+      "multi_solution": true,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 26,
+          "pushes": 10,
+          "skill_casts": 5,
+          "pokemon_used": [
+            "0066",
+            "0025",
+            "0004",
+            "0001"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "electric_direct",
+            "machop_heavy_push",
+            "machop_power_launch",
+            "prism_refraction",
+            "vine_pull",
+            "wind_metal_shield"
+          ]
+        },
+        {
+          "label": "without_reaction:machop_power_launch",
+          "steps": 27,
+          "pushes": 12,
+          "skill_casts": 3,
+          "pokemon_used": [
+            "0066",
+            "0025",
+            "0004",
+            "0001"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "electric_direct",
+            "machop_heavy_push",
+            "prism_refraction",
+            "vine_pull",
+            "wind_metal_shield"
+          ]
+        },
+        {
+          "label": "without_reaction:prism_refraction",
+          "steps": 39,
+          "pushes": 11,
+          "skill_casts": 6,
+          "pokemon_used": [
+            "0066",
+            "0025",
+            "0004",
+            "0001"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "electric_direct",
+            "machop_heavy_push",
+            "machop_power_launch",
+            "vine_pull",
+            "wind_metal_shield",
+            "wood_bridge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "chapter": 9,
+      "biome": "blackthorn_dragon",
+      "biome_name_zh": "烟墨龙穴",
+      "title_zh": "龙潭百渡口",
+      "subtitle_zh": "浮木冰桥闪步冲浪任你选",
+      "hint_text_zh": "渡过龙潭与荆棘熔岩关有多种妙法：既可推木造桥、推冰冻水，也能让伊布飞跃或杰尼龟冲浪配合藤鞭过河。",
+      "party": [
+        "0004",
+        "0007",
+        "0133",
+        "0001"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "wood_bridge",
+        "ice_bridge",
+        "eevee_vault",
+        "squirtle_surf",
+        "squirtle_cool_lava",
+        "thorn_chain_burn",
+        "vine_pull"
+      ],
+      "width": 9,
+      "height": 6,
+      "boulders": 2,
+      "crates_count": 2,
+      "goals_count": 1,
+      "grid": [
+        "#########",
+        "##.#.####",
+        "#.FW.T..#",
+        "#@BW.L.G#",
+        "###W.#..#",
+        "#########"
+      ],
+      "optimal_steps": 12,
+      "optimal_pushes": 6,
+      "optimal_skills": 5,
+      "par_steps": 14,
+      "solution": [
+        "P:0133",
+        "R",
+        "SU",
+        "D",
+        "SR",
+        "P:0001",
+        "D",
+        "SL",
+        "P:0007",
+        "SR",
+        "P:0133",
+        "SL",
+        "R",
+        "R",
+        "R",
+        "R"
+      ],
+      "reactions_triggered": [
+        "eevee_vault",
+        "squirtle_cool_lava",
+        "vine_pull",
+        "wood_bridge"
+      ],
+      "pokemon_used": [
+        "0007",
+        "0133",
+        "0001"
+      ],
+      "approach_count": 5,
+      "multi_solution": true,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 12,
+          "pushes": 6,
+          "skill_casts": 5,
+          "pokemon_used": [
+            "0007",
+            "0133",
+            "0001"
+          ],
+          "reactions_triggered": [
+            "eevee_vault",
+            "squirtle_cool_lava",
+            "vine_pull",
+            "wood_bridge"
+          ]
+        },
+        {
+          "label": "without_reaction:eevee_vault",
+          "steps": 16,
+          "pushes": 2,
+          "skill_casts": 4,
+          "pokemon_used": [
+            "0004",
+            "0007",
+            "0001"
+          ],
+          "reactions_triggered": [
+            "ice_bridge",
+            "squirtle_cool_lava",
+            "thorn_chain_burn",
+            "vine_pull"
+          ]
+        },
+        {
+          "label": "without_reaction:squirtle_cool_lava",
+          "steps": 16,
+          "pushes": 3,
+          "skill_casts": 5,
+          "pokemon_used": [
+            "0004",
+            "0133",
+            "0001"
+          ],
+          "reactions_triggered": [
+            "eevee_vault",
+            "thorn_chain_burn",
+            "vine_pull",
+            "wood_bridge"
+          ]
+        },
+        {
+          "label": "without_reaction:vine_pull",
+          "steps": 12,
+          "pushes": 7,
+          "skill_casts": 3,
+          "pokemon_used": [
+            "0007",
+            "0133"
+          ],
+          "reactions_triggered": [
+            "eevee_vault",
+            "squirtle_cool_lava",
+            "squirtle_surf",
+            "wood_bridge"
+          ]
+        },
+        {
+          "label": "without_reaction:wood_bridge",
+          "steps": 12,
+          "pushes": 2,
+          "skill_casts": 4,
+          "pokemon_used": [
+            "0007",
+            "0133",
+            "0001"
+          ],
+          "reactions_triggered": [
+            "eevee_vault",
+            "ice_bridge",
+            "squirtle_cool_lava",
+            "vine_pull"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "chapter": 10,
+      "biome": "victory_road",
+      "biome_name_zh": "冠军之路",
+      "title_zh": "冠军前哨站",
+      "subtitle_zh": "六小队协同，水电火链破防",
+      "hint_text_zh": "先烧毁干荆棘并推铁箱归位导通水电回路开启电门，再越过或冷却熔岩点燃火盆，用藤鞭与协作送木箱归位。",
+      "party": [
+        "0025",
+        "0004",
+        "0001",
+        "0007",
+        "0133",
+        "0066"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "thorn_chain_burn",
+        "machop_heavy_push",
+        "electric_metal_circuit",
+        "electric_water_circuit",
+        "brazier_lit",
+        "eevee_vault",
+        "vine_pull"
+      ],
+      "width": 10,
+      "height": 7,
+      "boulders": 2,
+      "crates_count": 2,
+      "goals_count": 2,
+      "grid": [
+        "##########",
+        "#####E####",
+        "#@TMGW##a#",
+        "###.####.#",
+        "###.C.L..#",
+        "####.B.RG#",
+        "##########"
+      ],
+      "optimal_steps": 15,
+      "optimal_pushes": 2,
+      "optimal_skills": 8,
+      "par_steps": 17,
+      "solution": [
+        "P:0004",
+        "SR",
+        "P:0066",
+        "R",
+        "R",
+        "P:0007",
+        "SD",
+        "P:0025",
+        "SR",
+        "P:0133",
+        "SD",
+        "R",
+        "R",
+        "SR",
+        "P:0004",
+        "R",
+        "SU",
+        "P:0001",
+        "D",
+        "SL",
+        "P:0133",
+        "SL",
+        "R"
+      ],
+      "reactions_triggered": [
+        "brazier_lit",
+        "eevee_vault",
+        "electric_metal_circuit",
+        "electric_water_circuit",
+        "machop_heavy_push",
+        "squirtle_puddle",
+        "thorn_chain_burn",
+        "vine_pull"
+      ],
+      "pokemon_used": [
+        "0025",
+        "0004",
+        "0001",
+        "0007",
+        "0133",
+        "0066"
+      ],
+      "approach_count": 5,
+      "multi_solution": true,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 15,
+          "pushes": 2,
+          "skill_casts": 8,
+          "pokemon_used": [
+            "0025",
+            "0004",
+            "0001",
+            "0007",
+            "0133",
+            "0066"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "eevee_vault",
+            "electric_metal_circuit",
+            "electric_water_circuit",
+            "machop_heavy_push",
+            "squirtle_puddle",
+            "thorn_chain_burn",
+            "vine_pull"
+          ]
+        },
+        {
+          "label": "without_reaction:eevee_vault",
+          "steps": 21,
+          "pushes": 4,
+          "skill_casts": 4,
+          "pokemon_used": [
+            "0025",
+            "0004",
+            "0007",
+            "0066"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "electric_metal_circuit",
+            "electric_water_circuit",
+            "machop_heavy_push",
+            "squirtle_cool_lava",
+            "thorn_chain_burn"
+          ]
+        },
+        {
+          "label": "without_reaction:electric_metal_circuit",
+          "steps": 17,
+          "pushes": 2,
+          "skill_casts": 8,
+          "pokemon_used": [
+            "0025",
+            "0004",
+            "0001",
+            "0133",
+            "0066"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "eevee_vault",
+            "electric_water_circuit",
+            "machop_heavy_push",
+            "thorn_chain_burn",
+            "vine_pull"
+          ]
+        },
+        {
+          "label": "without_reaction:squirtle_puddle",
+          "steps": 15,
+          "pushes": 2,
+          "skill_casts": 6,
+          "pokemon_used": [
+            "0025",
+            "0004",
+            "0001",
+            "0133",
+            "0066"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "eevee_vault",
+            "electric_metal_circuit",
+            "electric_water_circuit",
+            "machop_heavy_push",
+            "thorn_chain_burn",
+            "vine_pull"
+          ]
+        },
+        {
+          "label": "without_reaction:vine_pull",
+          "steps": 18,
+          "pushes": 4,
+          "skill_casts": 5,
+          "pokemon_used": [
+            "0025",
+            "0004",
+            "0133",
+            "0066"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "eevee_vault",
+            "electric_metal_circuit",
+            "electric_water_circuit",
+            "machop_heavy_push",
+            "thorn_chain_burn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "chapter": 10,
+      "biome": "victory_road",
+      "biome_name_zh": "冠军之路",
+      "title_zh": "风暴传送迷宫",
+      "subtitle_zh": "双推御风，双阵折射通电门",
+      "hint_text_zh": "开局让腕力怪力双推将棱镜送入风道并经一号传送阵抵达水潭秘室，再隔水折射双线圈开启电门通往二号传送阵。",
+      "party": [
+        "0025",
+        "0004",
+        "0001",
+        "0007",
+        "0133",
+        "0066"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "machop_double_shove",
+        "prism_refraction",
+        "eevee_vault"
+      ],
+      "width": 13,
+      "height": 7,
+      "boulders": 3,
+      "crates_count": 3,
+      "goals_count": 1,
+      "grid": [
+        "#############",
+        "#########E###",
+        "#@MPv#.WW2###",
+        "####v..##E..#",
+        "####1.C3##4B#",
+        "##########.G#",
+        "#############"
+      ],
+      "optimal_steps": 13,
+      "optimal_pushes": 2,
+      "optimal_skills": 5,
+      "par_steps": 15,
+      "solution": [
+        "P:0066",
+        "SR",
+        "P:0133",
+        "SR",
+        "P:0007",
+        "R",
+        "U",
+        "R",
+        "U",
+        "SD",
+        "P:0025",
+        "SR",
+        "P:0133",
+        "SD",
+        "R",
+        "U",
+        "R",
+        "D"
+      ],
+      "reactions_triggered": [
+        "eevee_vault",
+        "electric_direct",
+        "machop_double_shove",
+        "prism_refraction",
+        "squirtle_puddle"
+      ],
+      "pokemon_used": [
+        "0025",
+        "0007",
+        "0133",
+        "0066"
+      ],
+      "approach_count": 2,
+      "multi_solution": true,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 13,
+          "pushes": 2,
+          "skill_casts": 5,
+          "pokemon_used": [
+            "0025",
+            "0007",
+            "0133",
+            "0066"
+          ],
+          "reactions_triggered": [
+            "eevee_vault",
+            "electric_direct",
+            "machop_double_shove",
+            "prism_refraction",
+            "squirtle_puddle"
+          ]
+        },
+        {
+          "label": "without_reaction:squirtle_puddle",
+          "steps": 13,
+          "pushes": 2,
+          "skill_casts": 3,
+          "pokemon_used": [
+            "0025",
+            "0133",
+            "0066"
+          ],
+          "reactions_triggered": [
+            "eevee_vault",
+            "electric_direct",
+            "machop_double_shove",
+            "prism_refraction"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "chapter": 10,
+      "biome": "victory_road",
+      "biome_name_zh": "冠军之路",
+      "title_zh": "冠军炼金圣殿",
+      "subtitle_zh": "三门四箱全员集结终极试炼",
+      "hint_text_zh": "电门、压板门与火门齐聚圣殿，棱镜、铁箱、冰块与木箱各藏妙用，发挥全员化学连携自由开辟你的冠军之路！",
+      "party": [
+        "0025",
+        "0004",
+        "0001",
+        "0007",
+        "0133",
+        "0066"
+      ],
+      "spawns": {},
+      "skill_pp": {},
+      "squad_mode": false,
+      "pp_mode": false,
+      "featured_reactions": [
+        "prism_refraction",
+        "brazier_lit",
+        "machop_heavy_push",
+        "machop_power_launch",
+        "ice_melts_to_water",
+        "ignited_torch",
+        "squirtle_surf",
+        "eevee_vault",
+        "vine_pull"
+      ],
+      "width": 11,
+      "height": 7,
+      "boulders": 4,
+      "crates_count": 4,
+      "goals_count": 1,
+      "grid": [
+        "###########",
+        "###E#######",
+        "#.WPC...###",
+        "#@M.D.W..G#",
+        "#.FpRL..###",
+        "##Ba#######",
+        "###########"
+      ],
+      "optimal_steps": 18,
+      "optimal_pushes": 6,
+      "optimal_skills": 6,
+      "par_steps": 21,
+      "solution": [
+        "P:0066",
+        "R",
+        "P:0004",
+        "SD",
+        "SD",
+        "P:0025",
+        "L",
+        "U",
+        "SR",
+        "P:0007",
+        "R",
+        "R",
+        "R",
+        "P:0066",
+        "SR",
+        "P:0133",
+        "D",
+        "SR",
+        "P:0001",
+        "D",
+        "SU",
+        "P:0007",
+        "L",
+        "U",
+        "R",
+        "R"
+      ],
+      "reactions_triggered": [
+        "brazier_lit",
+        "eevee_vault",
+        "electric_direct",
+        "ice_melts_to_water",
+        "ignited_torch",
+        "machop_heavy_push",
+        "machop_power_launch",
+        "prism_refraction",
+        "squirtle_surf",
+        "vine_pull"
+      ],
+      "pokemon_used": [
+        "0025",
+        "0004",
+        "0001",
+        "0007",
+        "0133",
+        "0066"
+      ],
+      "approach_count": 10,
+      "multi_solution": true,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 18,
+          "pushes": 6,
+          "skill_casts": 6,
+          "pokemon_used": [
+            "0025",
+            "0004",
+            "0001",
+            "0007",
+            "0133",
+            "0066"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "eevee_vault",
+            "electric_direct",
+            "ice_melts_to_water",
+            "ignited_torch",
+            "machop_heavy_push",
+            "machop_power_launch",
+            "prism_refraction",
+            "squirtle_surf",
+            "vine_pull"
+          ]
+        },
+        {
+          "label": "without_reaction:brazier_lit",
+          "steps": 15,
+          "pushes": 6,
+          "skill_casts": 5,
+          "pokemon_used": [
+            "0025",
+            "0001",
+            "0007",
+            "0133",
+            "0066"
+          ],
+          "reactions_triggered": [
+            "eevee_vault",
+            "electric_direct",
+            "machop_heavy_push",
+            "machop_power_launch",
+            "prism_refraction",
+            "squirtle_surf",
+            "vine_pull"
+          ]
+        },
+        {
+          "label": "without_reaction:eevee_vault",
+          "steps": 19,
+          "pushes": 7,
+          "skill_casts": 4,
+          "pokemon_used": [
+            "0025",
+            "0004",
+            "0001",
+            "0007",
+            "0066"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "electric_direct",
+            "ice_melts_to_water",
+            "ignited_torch",
+            "machop_heavy_push",
+            "prism_refraction",
+            "squirtle_surf",
+            "vine_pull"
+          ]
+        },
+        {
+          "label": "without_reaction:electric_direct",
+          "steps": 20,
+          "pushes": 5,
+          "skill_casts": 11,
+          "pokemon_used": [
+            "0025",
+            "0004",
+            "0001",
+            "0007",
+            "0133",
+            "0066"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "eevee_vault",
+            "electric_metal_circuit",
+            "electric_water_circuit",
+            "machop_power_launch",
+            "prism_refraction",
+            "squirtle_cool_lava",
+            "squirtle_puddle",
+            "squirtle_surf",
+            "vine_pull"
+          ]
+        },
+        {
+          "label": "without_reaction:ice_melts_to_water",
+          "steps": 16,
+          "pushes": 6,
+          "skill_casts": 6,
+          "pokemon_used": [
+            "0025",
+            "0004",
+            "0001",
+            "0007",
+            "0133",
+            "0066"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "eevee_vault",
+            "electric_direct",
+            "machop_heavy_push",
+            "machop_power_launch",
+            "prism_refraction",
+            "squirtle_surf",
+            "vine_pull"
+          ]
+        },
+        {
+          "label": "without_reaction:machop_heavy_push",
+          "steps": 17,
+          "pushes": 5,
+          "skill_casts": 7,
+          "pokemon_used": [
+            "0025",
+            "0004",
+            "0001",
+            "0007",
+            "0133",
+            "0066"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "eevee_vault",
+            "electric_direct",
+            "machop_power_launch",
+            "prism_refraction",
+            "squirtle_surf",
+            "vine_pull"
+          ]
+        },
+        {
+          "label": "without_reaction:machop_power_launch",
+          "steps": 18,
+          "pushes": 7,
+          "skill_casts": 5,
+          "pokemon_used": [
+            "0025",
+            "0004",
+            "0001",
+            "0007",
+            "0133",
+            "0066"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "eevee_vault",
+            "electric_direct",
+            "ice_melts_to_water",
+            "ignited_torch",
+            "machop_heavy_push",
+            "prism_refraction",
+            "squirtle_surf",
+            "vine_pull"
+          ]
+        },
+        {
+          "label": "without_reaction:prism_refraction",
+          "steps": 21,
+          "pushes": 5,
+          "skill_casts": 12,
+          "pokemon_used": [
+            "0025",
+            "0004",
+            "0001",
+            "0007",
+            "0133",
+            "0066"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "eevee_vault",
+            "electric_direct",
+            "machop_power_launch",
+            "squirtle_cool_lava",
+            "squirtle_surf",
+            "vine_pull"
+          ]
+        },
+        {
+          "label": "without_pokemon:0025",
+          "steps": 17,
+          "pushes": 5,
+          "skill_casts": 8,
+          "pokemon_used": [
+            "0004",
+            "0001",
+            "0007",
+            "0133",
+            "0066"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "eevee_vault",
+            "machop_power_launch",
+            "prism_refraction",
+            "squirtle_cool_lava",
+            "squirtle_surf",
+            "vine_pull"
+          ]
+        },
+        {
+          "label": "without_pokemon:0066",
+          "steps": 17,
+          "pushes": 6,
+          "skill_casts": 6,
+          "pokemon_used": [
+            "0025",
+            "0004",
+            "0001",
+            "0007",
+            "0133"
+          ],
+          "reactions_triggered": [
+            "brazier_lit",
+            "eevee_vault",
+            "electric_direct",
+            "prism_refraction",
+            "squirtle_surf",
+            "vine_pull"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "chapter": 11,
+      "biome": "twinleaf_coop",
+      "biome_name_zh": "双子协战塔",
+      "title_zh": "双影踏板冰盾",
+      "subtitle_zh": "分身踩板开门 · 肉身挡冰制动",
+      "hint_text_zh": "先让皮卡丘站上橙色压感板开启闸门，腕力推重铁箱入室并放好左室木箱后，再让皮卡丘站到冰道尽头充当活体挡板，令重铁箱精准停在目标上方！",
+      "party": [
+        "0066",
+        "0025"
+      ],
+      "spawns": {
+        "0025": [
+          1,
+          8
+        ],
+        "0066": [
+          1,
+          1
+        ]
+      },
+      "skill_pp": {},
+      "squad_mode": true,
+      "pp_mode": false,
+      "featured_reactions": [
+        "teammate_plate",
+        "teammate_bumper",
+        "machop_heavy_push"
+      ],
+      "width": 10,
+      "height": 6,
+      "boulders": 2,
+      "crates_count": 2,
+      "goals_count": 2,
+      "grid": [
+        "##########",
+        "#...#..p.#",
+        "#.M.D.II.#",
+        "#.B.###G##",
+        "#G..######",
+        "##########"
+      ],
+      "optimal_steps": 18,
+      "optimal_pushes": 6,
+      "optimal_skills": 1,
+      "par_steps": 21,
+      "solution": [
+        "P:0025",
+        "L",
+        "P:0066",
+        "D",
+        "SR",
+        "P:0025",
+        "R",
+        "D",
+        "P:0066",
+        "D",
+        "R",
+        "D",
+        "L",
+        "U",
+        "U",
+        "R",
+        "R",
+        "R",
+        "U",
+        "R",
+        "R",
+        "D"
+      ],
+      "reactions_triggered": [
+        "machop_heavy_push",
+        "machop_power_launch",
+        "teammate_bumper",
+        "teammate_plate"
+      ],
+      "pokemon_used": [
+        "0066",
+        "0025"
+      ],
+      "approach_count": 2,
+      "multi_solution": true,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 18,
+          "pushes": 6,
+          "skill_casts": 1,
+          "pokemon_used": [
+            "0066",
+            "0025"
+          ],
+          "reactions_triggered": [
+            "machop_heavy_push",
+            "machop_power_launch",
+            "teammate_bumper",
+            "teammate_plate"
+          ]
+        },
+        {
+          "label": "without_reaction:machop_power_launch",
+          "steps": 18,
+          "pushes": 7,
+          "skill_casts": 0,
+          "pokemon_used": [
+            "0066",
+            "0025"
+          ],
+          "reactions_triggered": [
+            "machop_heavy_push",
+            "teammate_bumper",
+            "teammate_plate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "chapter": 11,
+      "biome": "twinleaf_coop",
+      "biome_name_zh": "双子协战塔",
+      "title_zh": "藤跃双子接力",
+      "subtitle_zh": "隔风藤鞭救驾 · 踏背闪跃闯关",
+      "hint_text_zh": "伊布无法迎风越过狂风深沟，先让妙蛙种子用藤鞭把伊布隔风拉回中厅；接着妙蛙种子踩住狭道压感板，伊布借电光一闪跃过队友头顶直落闸门！",
+      "party": [
+        "0001",
+        "0133"
+      ],
+      "spawns": {
+        "0001": [
+          1,
+          5
+        ],
+        "0133": [
+          1,
+          1
+        ]
+      },
+      "skill_pp": {},
+      "squad_mode": true,
+      "pp_mode": false,
+      "featured_reactions": [
+        "vine_pull_teammate",
+        "eevee_vault_teammate",
+        "teammate_plate",
+        "eevee_vault"
+      ],
+      "width": 11,
+      "height": 8,
+      "boulders": 2,
+      "crates_count": 2,
+      "goals_count": 2,
+      "grid": [
+        "###########",
+        "#..#...####",
+        "#..v...####",
+        "###v##p#..#",
+        "#..<##D.B.#",
+        "######.B.G#",
+        "######..G.#",
+        "###########"
+      ],
+      "optimal_steps": 15,
+      "optimal_pushes": 4,
+      "optimal_skills": 3,
+      "par_steps": 17,
+      "solution": [
+        "P:0133",
+        "D",
+        "R",
+        "P:0001",
+        "D",
+        "SL",
+        "R",
+        "D",
+        "P:0133",
+        "R",
+        "R",
+        "SD",
+        "D",
+        "R",
+        "R",
+        "SU",
+        "D",
+        "D"
+      ],
+      "reactions_triggered": [
+        "eevee_vault",
+        "eevee_vault_teammate",
+        "teammate_plate",
+        "vine_pull_teammate"
+      ],
+      "pokemon_used": [
+        "0001",
+        "0133"
+      ],
+      "approach_count": 2,
+      "multi_solution": true,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 15,
+          "pushes": 4,
+          "skill_casts": 3,
+          "pokemon_used": [
+            "0001",
+            "0133"
+          ],
+          "reactions_triggered": [
+            "eevee_vault",
+            "eevee_vault_teammate",
+            "teammate_plate",
+            "vine_pull_teammate"
+          ]
+        },
+        {
+          "label": "without_reaction:eevee_vault",
+          "steps": 18,
+          "pushes": 4,
+          "skill_casts": 2,
+          "pokemon_used": [
+            "0001",
+            "0133"
+          ],
+          "reactions_triggered": [
+            "eevee_vault_teammate",
+            "teammate_plate",
+            "vine_pull_teammate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "chapter": 11,
+      "biome": "twinleaf_coop",
+      "biome_name_zh": "双子协战塔",
+      "title_zh": "暗影波导协奏",
+      "subtitle_zh": "穿墙暗影踏板 · 隔水波导推铁",
+      "hint_text_zh": "耿鬼施展暗影穿行潜入密室踩住压感板，为路卡利欧开启大门；路卡利欧绕至水渠两侧连续施放波导弹，隔水推动重铁箱落位！",
+      "party": [
+        "0094",
+        "0448"
+      ],
+      "spawns": {
+        "0448": [
+          6,
+          1
+        ],
+        "0094": [
+          5,
+          2
+        ]
+      },
+      "skill_pp": {},
+      "squad_mode": true,
+      "pp_mode": false,
+      "featured_reactions": [
+        "gengar_shadow_phase",
+        "lucario_aura_push",
+        "teammate_plate"
+      ],
+      "width": 11,
+      "height": 8,
+      "boulders": 2,
+      "crates_count": 2,
+      "goals_count": 2,
+      "grid": [
+        "###########",
+        "#p..#.....#",
+        "#.B.#.WWWW#",
+        "#..G#.WM.W#",
+        "#####.W..W#",
+        "#...D.W.GW#",
+        "#...#.....#",
+        "###########"
+      ],
+      "optimal_steps": 23,
+      "optimal_pushes": 5,
+      "optimal_skills": 5,
+      "par_steps": 26,
+      "solution": [
+        "SU",
+        "SU",
+        "D",
+        "U",
+        "L",
+        "P:0448",
+        "U",
+        "R",
+        "R",
+        "R",
+        "R",
+        "U",
+        "U",
+        "SR",
+        "U",
+        "U",
+        "R",
+        "R",
+        "R",
+        "SD",
+        "SD",
+        "P:0094",
+        "D",
+        "D",
+        "R"
+      ],
+      "reactions_triggered": [
+        "gengar_shadow_phase",
+        "lucario_aura_push",
+        "teammate_plate"
+      ],
+      "pokemon_used": [
+        "0094",
+        "0448"
+      ],
+      "approach_count": 1,
+      "multi_solution": false,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 23,
+          "pushes": 5,
+          "skill_casts": 5,
+          "pokemon_used": [
+            "0094",
+            "0448"
+          ],
+          "reactions_triggered": [
+            "gengar_shadow_phase",
+            "lucario_aura_push",
+            "teammate_plate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "chapter": 11,
+      "biome": "twinleaf_coop",
+      "biome_name_zh": "双子协战塔",
+      "title_zh": "念力霜镜协战",
+      "subtitle_zh": "隔坡急冻分光 · 念力瞬移重铁",
+      "hint_text_zh": "先用梦幻站上右侧目标点，隔空念力互换把重铁箱直接送入目标；再把棱镜推到与冰伊布平齐处，让冰伊布越过单向坡射出急冻光线借棱镜分光冷却熔岩，最后把棱镜推入上方目标！",
+      "party": [
+        "0151",
+        "0471"
+      ],
+      "spawns": {
+        "0471": [
+          3,
+          1
+        ],
+        "0151": [
+          4,
+          7
+        ]
+      },
+      "skill_pp": {},
+      "squad_mode": true,
+      "pp_mode": false,
+      "featured_reactions": [
+        "mew_telekinetic_swap",
+        "glaceon_ice_beam",
+        "prism_refraction"
+      ],
+      "width": 10,
+      "height": 7,
+      "boulders": 2,
+      "crates_count": 2,
+      "goals_count": 2,
+      "grid": [
+        "##########",
+        "#####G####",
+        "#####L####",
+        "#..l..L.G#",
+        "####.P...#",
+        "####...#M#",
+        "##########"
+      ],
+      "optimal_steps": 13,
+      "optimal_pushes": 3,
+      "optimal_skills": 2,
+      "par_steps": 15,
+      "solution": [
+        "U",
+        "R",
+        "SD",
+        "U",
+        "L",
+        "L",
+        "D",
+        "L",
+        "U",
+        "P:0471",
+        "R",
+        "SR",
+        "P:0151",
+        "U",
+        "U"
+      ],
+      "reactions_triggered": [
+        "glaceon_ice_beam",
+        "mew_telekinetic_swap",
+        "prism_refraction"
+      ],
+      "pokemon_used": [
+        "0151",
+        "0471"
+      ],
+      "approach_count": 2,
+      "multi_solution": true,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 13,
+          "pushes": 3,
+          "skill_casts": 2,
+          "pokemon_used": [
+            "0151",
+            "0471"
+          ],
+          "reactions_triggered": [
+            "glaceon_ice_beam",
+            "mew_telekinetic_swap",
+            "prism_refraction"
+          ]
+        },
+        {
+          "label": "without_reaction:prism_refraction",
+          "steps": 16,
+          "pushes": 0,
+          "skill_casts": 6,
+          "pokemon_used": [
+            "0151",
+            "0471"
+          ],
+          "reactions_triggered": [
+            "glaceon_ice_beam",
+            "mew_telekinetic_swap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "chapter": 11,
+      "biome": "twinleaf_coop",
+      "biome_name_zh": "双子协战塔",
+      "title_zh": "双子塔巅三杰",
+      "subtitle_zh": "影穿波导念换 · 多解协战首领",
+      "hint_text_zh": "双子协战塔巅峰多解首领战！既可让耿鬼穿墙推箱、梦幻隔水念力两连换、路卡利欧隔水波导推铁三线齐发，也能用压感门或梦幻单骑走出截然不同的破局路线！",
+      "party": [
+        "0094",
+        "0448",
+        "0151"
+      ],
+      "spawns": {
+        "0094": [
+          5,
+          1
+        ],
+        "0151": [
+          1,
+          8
+        ],
+        "0448": [
+          2,
+          1
+        ]
+      },
+      "skill_pp": {},
+      "squad_mode": true,
+      "pp_mode": false,
+      "featured_reactions": [
+        "gengar_shadow_phase",
+        "lucario_aura_push",
+        "mew_telekinetic_swap",
+        "teammate_plate"
+      ],
+      "width": 10,
+      "height": 7,
+      "boulders": 2,
+      "crates_count": 2,
+      "goals_count": 2,
+      "grid": [
+        "##########",
+        "######p..#",
+        "#.WM.G..##",
+        "#.#.##W###",
+        "#.#.B...##",
+        "#.D.##G.##",
+        "##########"
+      ],
+      "optimal_steps": 11,
+      "optimal_pushes": 4,
+      "optimal_skills": 5,
+      "par_steps": 13,
+      "solution": [
+        "U",
+        "SR",
+        "R",
+        "R",
+        "P:0151",
+        "L",
+        "L",
+        "SD",
+        "D",
+        "SU",
+        "P:0448",
+        "SR",
+        "SR"
+      ],
+      "reactions_triggered": [
+        "gengar_shadow_phase",
+        "lucario_aura_push",
+        "mew_telekinetic_swap"
+      ],
+      "pokemon_used": [
+        "0094",
+        "0448",
+        "0151"
+      ],
+      "approach_count": 4,
+      "multi_solution": true,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 11,
+          "pushes": 4,
+          "skill_casts": 5,
+          "pokemon_used": [
+            "0094",
+            "0448",
+            "0151"
+          ],
+          "reactions_triggered": [
+            "gengar_shadow_phase",
+            "lucario_aura_push",
+            "mew_telekinetic_swap"
+          ]
+        },
+        {
+          "label": "without_reaction:gengar_shadow_phase",
+          "steps": 12,
+          "pushes": 4,
+          "skill_casts": 4,
+          "pokemon_used": [
+            "0094",
+            "0448",
+            "0151"
+          ],
+          "reactions_triggered": [
+            "lucario_aura_push",
+            "mew_telekinetic_swap",
+            "teammate_plate"
+          ]
+        },
+        {
+          "label": "without_reaction:lucario_aura_push",
+          "steps": 17,
+          "pushes": 3,
+          "skill_casts": 5,
+          "pokemon_used": [
+            "0094",
+            "0151"
+          ],
+          "reactions_triggered": [
+            "gengar_shadow_phase",
+            "mew_telekinetic_swap"
+          ]
+        },
+        {
+          "label": "without_pokemon:0094",
+          "steps": 14,
+          "pushes": 3,
+          "skill_casts": 3,
+          "pokemon_used": [
+            "0151"
+          ],
+          "reactions_triggered": [
+            "mew_telekinetic_swap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "chapter": 12,
+      "biome": "mt_silver_master",
+      "biome_name_zh": "白银大师秘境",
+      "title_zh": "裂冰蓄能",
+      "subtitle_zh": "精准PP管理 · 碎冰导电 · 树果充能",
+      "hint_text_zh": "先将木箱推过裂冰再踩碎它化为导电水面；小火龙仅有的1点PP留给荆棘，再切皮卡丘吃橙橙果蓄电开闸！",
+      "party": [
+        "0025",
+        "0004"
+      ],
+      "spawns": {},
+      "skill_pp": {
+        "0025": 0,
+        "0004": 1
+      },
+      "squad_mode": false,
+      "pp_mode": true,
+      "featured_reactions": [
+        "thin_ice_crack",
+        "berry_pp_refill",
+        "electric_water_circuit",
+        "thorn_chain_burn"
+      ],
+      "width": 10,
+      "height": 7,
+      "boulders": 1,
+      "crates_count": 1,
+      "goals_count": 1,
+      "grid": [
+        "##########",
+        "#@..######",
+        "#..B######",
+        "##W~WWE###",
+        "#....#####",
+        "#....ToCG#",
+        "##########"
+      ],
+      "optimal_steps": 22,
+      "optimal_pushes": 8,
+      "optimal_skills": 2,
+      "par_steps": 25,
+      "solution": [
+        "P:0004",
+        "R",
+        "R",
+        "D",
+        "D",
+        "D",
+        "R",
+        "D",
+        "SR",
+        "P:0025",
+        "R",
+        "R",
+        "L",
+        "L",
+        "U",
+        "L",
+        "L",
+        "D",
+        "R",
+        "R",
+        "SU",
+        "R",
+        "R",
+        "R"
+      ],
+      "reactions_triggered": [
+        "berry_pp_refill",
+        "electric_water_circuit",
+        "thin_ice_crack",
+        "thorn_chain_burn"
+      ],
+      "pokemon_used": [
+        "0025",
+        "0004"
+      ],
+      "approach_count": 1,
+      "multi_solution": false,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 22,
+          "pushes": 8,
+          "skill_casts": 2,
+          "pokemon_used": [
+            "0025",
+            "0004"
+          ],
+          "reactions_triggered": [
+            "berry_pp_refill",
+            "electric_water_circuit",
+            "thin_ice_crack",
+            "thorn_chain_burn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "chapter": 12,
+      "biome": "mt_silver_master",
+      "biome_name_zh": "白银大师秘境",
+      "title_zh": "断崖孤岛",
+      "subtitle_zh": "单向跳崖 · 隔瀑波导 · 藤鞭营救",
+      "hint_text_zh": "路卡利欧跳下悬崖前务必先压住机关并隔着瀑布用波导弹推落铁箱，落地孤岛后再由妙蛙种子藤鞭隔水拉回！",
+      "party": [
+        "0448",
+        "0001"
+      ],
+      "spawns": {
+        "0448": [
+          1,
+          1
+        ],
+        "0001": [
+          5,
+          4
+        ]
+      },
+      "skill_pp": {},
+      "squad_mode": true,
+      "pp_mode": false,
+      "featured_reactions": [
+        "ledge_hop",
+        "lucario_aura_push",
+        "vine_pull_teammate",
+        "vine_pull"
+      ],
+      "width": 10,
+      "height": 8,
+      "boulders": 3,
+      "crates_count": 3,
+      "goals_count": 2,
+      "grid": [
+        "##########",
+        "#.B...p..#",
+        "#........#",
+        "#d###W####",
+        "#.W..M#..#",
+        "#WW...D.G#",
+        "#..#.B#G.#",
+        "##########"
+      ],
+      "optimal_steps": 29,
+      "optimal_pushes": 11,
+      "optimal_skills": 6,
+      "par_steps": 33,
+      "solution": [
+        "R",
+        "R",
+        "R",
+        "R",
+        "D",
+        "SD",
+        "L",
+        "L",
+        "L",
+        "L",
+        "D",
+        "P:0001",
+        "U",
+        "SL",
+        "P:0448",
+        "D",
+        "R",
+        "SR",
+        "R",
+        "SR",
+        "R",
+        "SR",
+        "R",
+        "U",
+        "P:0001",
+        "R",
+        "SD",
+        "L",
+        "D",
+        "R",
+        "R",
+        "P:0448",
+        "D"
+      ],
+      "reactions_triggered": [
+        "ledge_hop",
+        "lucario_aura_push",
+        "vine_pull",
+        "vine_pull_teammate"
+      ],
+      "pokemon_used": [
+        "0448",
+        "0001"
+      ],
+      "approach_count": 1,
+      "multi_solution": false,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 29,
+          "pushes": 11,
+          "skill_casts": 6,
+          "pokemon_used": [
+            "0448",
+            "0001"
+          ],
+          "reactions_triggered": [
+            "ledge_hop",
+            "lucario_aura_push",
+            "vine_pull",
+            "vine_pull_teammate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "chapter": 12,
+      "biome": "mt_silver_master",
+      "biome_name_zh": "白银大师秘境",
+      "title_zh": "奇偶协奏",
+      "subtitle_zh": "奇偶相位门 · 零步切换 · 双室合拍",
+      "hint_text_zh": "偶步门「(」与奇步门「)」每步交替开关；切换队友不耗步数，用路卡利欧与耿鬼交替行动精准校准相位！",
+      "party": [
+        "0094",
+        "0448"
+      ],
+      "spawns": {
+        "0094": [
+          1,
+          1
+        ],
+        "0448": [
+          5,
+          1
+        ]
+      },
+      "skill_pp": {},
+      "squad_mode": true,
+      "pp_mode": false,
+      "featured_reactions": [
+        "phase_gate_sync",
+        "gengar_shadow_phase",
+        "lucario_aura_push",
+        "teammate_plate"
+      ],
+      "width": 11,
+      "height": 7,
+      "boulders": 2,
+      "crates_count": 2,
+      "goals_count": 2,
+      "grid": [
+        "###########",
+        "#.#....p..#",
+        "#.#.B.(.G.#",
+        "###########",
+        "#..#####..#",
+        "#..M.).D.G#",
+        "###########"
+      ],
+      "optimal_steps": 16,
+      "optimal_pushes": 10,
+      "optimal_skills": 7,
+      "par_steps": 18,
+      "solution": [
+        "P:0448",
+        "SR",
+        "P:0094",
+        "D",
+        "SR",
+        "R",
+        "R",
+        "P:0448",
+        "SR",
+        "P:0094",
+        "R",
+        "R",
+        "U",
+        "P:0448",
+        "SR",
+        "R",
+        "SR",
+        "R",
+        "SR",
+        "R",
+        "SR"
+      ],
+      "reactions_triggered": [
+        "gengar_shadow_phase",
+        "lucario_aura_push",
+        "phase_gate_sync",
+        "teammate_plate"
+      ],
+      "pokemon_used": [
+        "0094",
+        "0448"
+      ],
+      "approach_count": 1,
+      "multi_solution": false,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 16,
+          "pushes": 10,
+          "skill_casts": 7,
+          "pokemon_used": [
+            "0094",
+            "0448"
+          ],
+          "reactions_triggered": [
+            "gengar_shadow_phase",
+            "lucario_aura_push",
+            "phase_gate_sync",
+            "teammate_plate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "chapter": 12,
+      "biome": "mt_silver_master",
+      "biome_name_zh": "白银大师秘境",
+      "title_zh": "冰棱波导",
+      "subtitle_zh": "急冻加固 · 树果续能 · 一发入魂",
+      "hint_text_zh": "路卡利欧仅有1发波导弹！冰伊布须先加固裂冰再吃橙橙果冻水铺就全滑冰道，让重铁箱一击直滑入位！",
+      "party": [
+        "0471",
+        "0448"
+      ],
+      "spawns": {
+        "0448": [
+          1,
+          6
+        ],
+        "0471": [
+          1,
+          1
+        ]
+      },
+      "skill_pp": {
+        "0471": 1,
+        "0448": 1
+      },
+      "squad_mode": true,
+      "pp_mode": true,
+      "featured_reactions": [
+        "glaceon_ice_beam",
+        "lucario_aura_push",
+        "berry_pp_refill",
+        "ledge_hop",
+        "thin_ice_crack"
+      ],
+      "width": 11,
+      "height": 8,
+      "boulders": 2,
+      "crates_count": 2,
+      "goals_count": 1,
+      "grid": [
+        "###########",
+        "#..~o#.B.p#",
+        "###..#....#",
+        "###uu###d##",
+        "#.M~WG##.##",
+        "#.######.##",
+        "#....D...##",
+        "###########"
+      ],
+      "optimal_steps": 21,
+      "optimal_pushes": 3,
+      "optimal_skills": 3,
+      "par_steps": 24,
+      "solution": [
+        "R",
+        "R",
+        "SD",
+        "R",
+        "SD",
+        "P:0448",
+        "R",
+        "R",
+        "D",
+        "D",
+        "D",
+        "D",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "U",
+        "U",
+        "SR"
+      ],
+      "reactions_triggered": [
+        "berry_pp_refill",
+        "glaceon_ice_beam",
+        "ledge_hop",
+        "lucario_aura_push",
+        "thin_ice_crack"
+      ],
+      "pokemon_used": [
+        "0471",
+        "0448"
+      ],
+      "approach_count": 1,
+      "multi_solution": false,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 21,
+          "pushes": 3,
+          "skill_casts": 3,
+          "pokemon_used": [
+            "0471",
+            "0448"
+          ],
+          "reactions_triggered": [
+            "berry_pp_refill",
+            "glaceon_ice_beam",
+            "ledge_hop",
+            "lucario_aura_push",
+            "thin_ice_crack"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "chapter": 12,
+      "biome": "mt_silver_master",
+      "biome_name_zh": "白银大师秘境",
+      "title_zh": "白银之巅",
+      "subtitle_zh": "终极三将 · 奇偶断崖 · 五解大师殿堂",
+      "hint_text_zh": "唯一橙橙果决定战术流派：耿鬼跳崖食果穿墙推箱、或梦幻食果隔门念力换位，与路卡利欧合演白银巅峰多解！",
+      "party": [
+        "0094",
+        "0448",
+        "0151"
+      ],
+      "spawns": {
+        "0094": [
+          1,
+          1
+        ],
+        "0448": [
+          5,
+          1
+        ],
+        "0151": [
+          4,
+          2
+        ]
+      },
+      "skill_pp": {
+        "0448": 4,
+        "0094": 0,
+        "0151": 0
+      },
+      "squad_mode": true,
+      "pp_mode": true,
+      "featured_reactions": [
+        "phase_gate_sync",
+        "berry_pp_refill",
+        "gengar_shadow_phase",
+        "lucario_aura_push",
+        "ledge_hop",
+        "thin_ice_crack",
+        "mew_telekinetic_swap"
+      ],
+      "width": 9,
+      "height": 7,
+      "boulders": 2,
+      "crates_count": 2,
+      "goals_count": 2,
+      "grid": [
+        "#########",
+        "#.###G###",
+        "#~B.(.###",
+        "###d#.###",
+        "##.o#.###",
+        "#.M.).G##",
+        "#########"
+      ],
+      "optimal_steps": 13,
+      "optimal_pushes": 8,
+      "optimal_skills": 5,
+      "par_steps": 15,
+      "solution": [
+        "P:0448",
+        "SR",
+        "SR",
+        "P:0094",
+        "D",
+        "P:0448",
+        "SR",
+        "P:0094",
+        "R",
+        "P:0448",
+        "SR",
+        "P:0094",
+        "R",
+        "R",
+        "L",
+        "D",
+        "SR",
+        "U",
+        "U"
+      ],
+      "reactions_triggered": [
+        "berry_pp_refill",
+        "gengar_shadow_phase",
+        "ledge_hop",
+        "lucario_aura_push",
+        "phase_gate_sync",
+        "thin_ice_crack"
+      ],
+      "pokemon_used": [
+        "0094",
+        "0448"
+      ],
+      "approach_count": 5,
+      "multi_solution": true,
+      "approaches": [
+        {
+          "label": "baseline_optimal",
+          "steps": 13,
+          "pushes": 8,
+          "skill_casts": 5,
+          "pokemon_used": [
+            "0094",
+            "0448"
+          ],
+          "reactions_triggered": [
+            "berry_pp_refill",
+            "gengar_shadow_phase",
+            "ledge_hop",
+            "lucario_aura_push",
+            "phase_gate_sync",
+            "thin_ice_crack"
+          ]
+        },
+        {
+          "label": "without_reaction:berry_pp_refill",
+          "steps": 15,
+          "pushes": 8,
+          "skill_casts": 4,
+          "pokemon_used": [
+            "0094",
+            "0448"
+          ],
+          "reactions_triggered": [
+            "lucario_aura_push",
+            "phase_gate_sync",
+            "thin_ice_crack"
+          ]
+        },
+        {
+          "label": "without_reaction:gengar_shadow_phase",
+          "steps": 18,
+          "pushes": 8,
+          "skill_casts": 4,
+          "pokemon_used": [
+            "0094",
+            "0448",
+            "0151"
+          ],
+          "reactions_triggered": [
+            "berry_pp_refill",
+            "lucario_aura_push",
+            "phase_gate_sync",
+            "thin_ice_crack"
+          ]
+        },
+        {
+          "label": "without_reaction:lucario_aura_push",
+          "steps": 16,
+          "pushes": 4,
+          "skill_casts": 1,
+          "pokemon_used": [
+            "0094",
+            "0151"
+          ],
+          "reactions_triggered": [
+            "berry_pp_refill",
+            "mew_telekinetic_swap",
+            "phase_gate_sync",
+            "thin_ice_crack"
+          ]
+        },
+        {
+          "label": "without_reaction:thin_ice_crack",
+          "steps": 19,
+          "pushes": 5,
+          "skill_casts": 5,
+          "pokemon_used": [
+            "0448",
+            "0151"
+          ],
+          "reactions_triggered": [
+            "berry_pp_refill",
+            "lucario_aura_push",
+            "mew_telekinetic_swap",
+            "phase_gate_sync"
+          ]
+        }
+      ]
+    }
+  ]
+}

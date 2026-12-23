@@ -1,0 +1,15 @@
+# Godot 4.x local cache
+.godot/
+*.translation
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.log
